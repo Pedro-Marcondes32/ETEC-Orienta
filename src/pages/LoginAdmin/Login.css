@@ -1,0 +1,128 @@
+.login-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-secundario, #F8F9FA);
+  font-family: var(--fonte-principal, 'Inter', sans-serif);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.link-voltar {
+  position: absolute;
+  top: 28px;
+  left: 32px;
+  color: var(--cor-primaria, #B20000);
+  font-size: 25px;
+  font-weight: 600;
+  text-decoration: underline;
+  transition: opacity 0.2s;
+  background-color: transparent;
+  border:none
+}
+
+.link-voltar:hover {
+  opacity: 0.8;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 1000px;
+  background-color: var(--bg-principal, #FFFFFF);
+  border-radius: 16px;
+  padding: 50px 46px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* Ajusta o tamanho da logo dentro do card para ficar proporcional à imagem */
+.login-logo .logo-icone {
+  width: 30px;
+  height: 30px;
+}
+
+.login-logo .logo-texto {
+  font-size: 30px;
+}
+
+.login-card h2 {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--texto-principal, #212529);
+  margin-top: 20px;
+  margin-bottom: 24px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo-grupo label {
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--texto-principal, #212529);
+}
+
+.campo-grupo input {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 20px;
+  font-family: var(--fonte-principal, 'Inter', sans-serif);
+  color: var(--texto-principal, #212529);
+  background-color: var(--bg-principal, #FFFFFF);
+  border: 1px solid var(--borda-padrao, #DEE2E6);
+  border-radius: 8px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.campo-grupo input::placeholder {
+  color: var(--texto-suave, #868E96);
+}
+
+.campo-grupo input:focus {
+  border-color: var(--cor-primaria, #B20000);
+}
+
+.input-senha-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-senha-wrapper input {
+  padding-right: 44px;
+}
+
+.btn-olho {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+/* Faz o BotaoVermelho ocupar 100% da largura do formulário */
+.login-botao {
+  margin-top: 4px;
+}
+
+.login-botao .btn-vermelho {
+  width: 100%;
+  padding: 20px;
+}

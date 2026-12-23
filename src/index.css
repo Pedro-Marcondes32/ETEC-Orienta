@@ -1,0 +1,44 @@
+:root {
+  /* =========================================
+     1. CORES PRINCIPAIS (IDENTIDADE ETEC)
+     ========================================= */
+  --cor-primaria: #B20000;          /* Vermelho ETEC (botões principais, destaques) */
+  --cor-primaria-hover: #8E0000;    /* Vermelho mais escuro ao passar o mouse */
+  --cor-primaria-suave: #FDECEC;    /* Fundo avermelhado bem claro para badges/seleções */
+
+  /* =========================================
+     2. FUNDOS E SUPERFÍCIES
+     ========================================= */
+  --bg-principal: #FFFFFF;          /* Fundo padrão das páginas e cards */
+  --bg-secundario: #F8F9FA;         /* Cinza gelo para seções alternadas e fundo do login */
+  --bg-escuro: #212529;             /* Fundo do rodapé e sidebar administrativa */
+  --bg-escuro-hover: #343A40;       /* Hover nos itens da sidebar administrativa */
+
+  /* =========================================
+     3. TIPOGRAFIA E TEXTOS
+     ========================================= */
+  --texto-principal: #212529;       /* Títulos e textos principais (alto contraste) */
+  --texto-secundario: #5A626A;      /* Subtítulos, descrições e labels */
+  --texto-suave: #868E96;           /* Placeholders e legendas discretas */
+  --texto-inverso: #FFFFFF;         /* Textos sobre botões vermelhos ou fundos escuros */
+
+  /* =========================================
+     4. BORDAS E SOMBRAS
+     ========================================= */
+  --borda-padrao: #DEE2E6;          /* Bordas de inputs, tabelas e divisórias */
+  --borda-foco: #B20000;            /* Borda quando o usuário clica em um input */
+  --sombra-card: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --sombra-hover: 0 8px 20px rgba(0, 0, 0, 0.10);
+
+  /* =========================================
+     5. CORES DE STATUS (QUIZ, NOTA E ADMIN)
+     ========================================= */
+  --status-sucesso: #198754;        /* Alta compatibilidade / Aprovar depoimento */
+  --status-sucesso-bg: #E8F5E9;     /* Fundo claro para badge de sucesso */
+
+  --status-alerta: #D97706;         /* Nota na média / Depoimento pendente */
+  --status-alerta-bg: #FEF3C7;      /* Fundo claro para badge de alerta */
+
+  --status-perigo: #DC3545;         /* Curso muito concorrido / Excluir / Erro */
+  --status-perigo-bg: #FEE2E2;      /* Fundo claro para alertas de erro */
+}

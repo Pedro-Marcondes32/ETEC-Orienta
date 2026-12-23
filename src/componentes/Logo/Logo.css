@@ -1,0 +1,30 @@
+@import url('https://googleapis.com');
+
+.logo-etec-orienta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  user-select: none;
+  transition: opacity 0.2s ease;
+}
+
+.logo-etec-orienta:hover {
+  opacity: 0.85;
+}
+
+.logo-icone {
+  width: 34px;
+  height: 34px;
+  color: #B20000; /* Vermelho ETEC */
+  flex-shrink: 0;
+}
+
+.logo-texto {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: #212529; /* Cinza grafite escuro */
+  letter-spacing: -0.02em;
+  line-height: 1;
+}

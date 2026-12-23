@@ -1,0 +1,27 @@
+.btn-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background-color: var(--bg-principal, #FFFFFF);
+  color: var(--texto-principal, #212529);
+  font-family: var(--fonte-principal, 'Inter', sans-serif);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px 24px;
+  border: 1px solid #CED4DA;
+  border-radius: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-secundario:hover {
+  background-color: var(--bg-secundario, #F8F9FA);
+  border-color: #ADB5BD;
+}
+
+.btn-secundario:active {
+  transform: scale(0.98);
+}

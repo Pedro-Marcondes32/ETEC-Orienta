@@ -1,0 +1,25 @@
+.btn-etec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--cor-primaria, #B20000);
+  color: var(--texto-inverso, #FFFFFF);
+  font-family: var(--fonte-principal, 'Inter', sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 16px 32px;
+  border: none;
+  border-radius: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  box-shadow: 0 4px 10px rgba(178, 0, 0, 0.2);
+}
+
+.btn-etec:hover {
+  background-color: var(--cor-primaria-hover, #8E0000);
+}
+
+.btn-etec:active {
+  transform: scale(0.98);
+}
