@@ -133,3 +133,14 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* RESPONSIVIDADE MOBILE (27 dez 2026) */
+@media (max-width: 640px) {
+  .curso-abas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .curso-abas .aba { white-space: nowrap; font-size: 16px; padding: 12px 12px; min-height: 48px; }
+  .curso-meta { font-size: 16px; gap: 8px 18px; }
+  .curso-texto { font-size: 16px; }
+  .curso-disciplinas li { font-size: 16px; gap: 12px; }
+  .curso-acoes { flex-direction: column; }
+  .curso-acoes > * { width: 100%; }
+}

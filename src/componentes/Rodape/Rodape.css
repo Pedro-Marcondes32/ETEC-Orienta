@@ -34,3 +34,9 @@
   font-size: 13px;
   color: #868e96;
 }
+
+/* RESPONSIVIDADE MOBILE (27 dez 2026) */
+@media (max-width: 640px) {
+  .footer { padding: 32px 16px; }
+  .footer-conteudo { padding-left: 0; padding-right: 0; }
+}

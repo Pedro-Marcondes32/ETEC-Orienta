@@ -69,3 +69,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* RESPONSIVIDADE MOBILE (27 dez 2026) */
+@media (max-width: 640px) {
+  .simulador-nota { font-size: 34px; }
+  .simulador-cursos li { font-size: 16px; flex-wrap: wrap; }
+  .simulador-check { font-size: 16px; min-height: 44px; }
+}

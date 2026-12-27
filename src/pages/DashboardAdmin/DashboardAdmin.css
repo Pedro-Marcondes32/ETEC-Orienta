@@ -239,3 +239,20 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* RESPONSIVIDADE MOBILE (27 dez 2026) */
+.admin-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.admin-hamburguer { display: none; }
+@media (max-width: 900px) {
+  .admin-sidebar { padding: 16px; gap: 14px; }
+  .admin-hamburguer { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: transparent; color: #fff; border: 1px solid #495057; border-radius: 8px; cursor: pointer; }
+  .admin-menu { display: none; }
+  .admin-menu.aberto { display: flex; }
+  .admin-menu a { min-height: 48px; }
+  .admin-conteudo h1 { font-size: 28px; }
+  .admin-stat-valor { font-size: 32px; }
+  .admin-barras { gap: 8px; height: 200px; }
+  .admin-barra-rotulo { font-size: 12px; overflow-wrap: anywhere; }
+  .admin-conteudo .tabela { min-width: 600px; }
+  .admin-acoes > * { flex: 1; min-height: 48px; }
+}

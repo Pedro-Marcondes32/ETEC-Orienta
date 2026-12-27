@@ -49,3 +49,9 @@
   font-size: 18px;
   color: var(--texto-secundario, #5a626a);
 }
+
+/* RESPONSIVIDADE MOBILE (27 dez 2026) */
+@media (max-width: 640px) {
+  .cursos-filtros { flex-direction: column; gap: 14px; }
+  .cursos-filtros .campo { min-width: 0; width: 100%; }
+}

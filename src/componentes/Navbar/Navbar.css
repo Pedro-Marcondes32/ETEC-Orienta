@@ -59,19 +59,74 @@
   background-color: var(--bg-secundario, #f8f9fa);
 }
 
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+
+.navbar-hamburguer {
+  display: none;
+}
+
+/* RESPONSIVIDADE MOBILE (27 dez 2026): menu hambúrguer como nas
+   telas mobile do PDF, em vez de links quebrando em várias linhas. */
 @media (max-width: 900px) {
+  .navbar-conteudo {
+    flex-wrap: nowrap;
+    padding: 12px 16px;
+    gap: 16px;
+  }
+
+  .navbar-hamburguer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-left: auto;
+    background: transparent;
+    border: 1px solid var(--borda-padrao, #dee2e6);
+    border-radius: 8px;
+    color: var(--texto-principal, #212529);
+    cursor: pointer;
+  }
+
+  .navbar-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background-color: var(--bg-principal, #ffffff);
+    border-bottom: 1px solid var(--borda-padrao, #dee2e6);
+    box-shadow: var(--sombra-hover, 0 8px 20px rgba(0, 0, 0, 0.1));
+    padding: 8px 16px 16px;
+  }
+
+  .navbar-menu.aberto {
+    display: flex;
+  }
+
   .navbar-links {
-    order: 3;
-    width: 100%;
-    gap: 18px;
+    flex-direction: column;
+    gap: 0;
   }
 
   .navbar-links a {
-    font-size: 17px;
+    font-size: 18px;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--borda-padrao, #dee2e6);
   }
 
   .btn-area-restrita {
-    font-size: 16px;
-    padding: 8px 12px;
+    margin-top: 14px;
+    text-align: center;
+    font-size: 17px;
+    padding: 13px 16px;
+    min-height: 48px;
   }
 }

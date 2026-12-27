@@ -182,3 +182,18 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* RESPONSIVIDADE MOBILE (27 dez 2026) */
+@media (max-width: 640px) {
+  .hero-section, .secao-clara, .secao-branca { padding: 36px 16px; }
+  .hero-conteudo, .container-padrao { padding-left: 0; padding-right: 0; }
+  .hero-conteudo { gap: 28px; text-align: left; }
+  .hero-texto h1 { font-size: 36px; }
+  .hero-texto p { font-size: 18px; margin-bottom: 24px; }
+  .btn-vermelho { display: block; width: 100%; text-align: center; font-size: 18px; padding: 16px; }
+  .ilustracao-card { padding: 20px 12px; }
+  .container-padrao h2 { font-size: 26px; margin-bottom: 20px; }
+  .card-padrao { padding: 20px; }
+  .card-padrao h3 { font-size: 20px; }
+  .card-padrao p, .info-curso { font-size: 16px; }
+}

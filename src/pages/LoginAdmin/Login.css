@@ -126,3 +126,15 @@
   width: 100%;
   padding: 20px;
 }
+
+/* RESPONSIVIDADE MOBILE (27 dez 2026) */
+@media (max-width: 640px) {
+  .login-page { padding: 72px 16px 24px; align-items: flex-start; }
+  .link-voltar { top: 18px; left: 16px; font-size: 17px; }
+  .login-card { padding: 28px 20px; }
+  .login-logo .logo-texto { font-size: 24px; }
+  .login-card h2 { font-size: 23px; }
+  .campo-grupo label { font-size: 17px; }
+  .campo-grupo input { font-size: 16px; min-height: 50px; }
+  .btn-olho { min-width: 44px; min-height: 44px; }
+}

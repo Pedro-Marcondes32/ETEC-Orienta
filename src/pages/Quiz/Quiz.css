@@ -139,3 +139,12 @@
     font-size: 25px;
   }
 }
+
+/* RESPONSIVIDADE MOBILE (27 dez 2026) */
+@media (max-width: 640px) {
+  .quiz-pergunta { font-size: 22px; }
+  .quiz-opcao { font-size: 16px; padding: 16px; min-height: 52px; }
+  .quiz-navegacao > * { flex: 1; }
+  .quiz-resultado-acoes { flex-direction: column; }
+  .quiz-resultado-acoes > *, .quiz-refazer { width: 100%; }
+}

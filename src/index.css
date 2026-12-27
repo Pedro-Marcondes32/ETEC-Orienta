@@ -42,3 +42,11 @@
   --status-perigo: #DC3545;         /* Curso muito concorrido / Excluir / Erro */
   --status-perigo-bg: #FEE2E2;      /* Fundo claro para alertas de erro */
 }
+
+/* RESPONSIVIDADE MOBILE (27 dez 2026): reset global que faltava —
+   sem ele, width:100% + padding estourava a largura no celular
+   nas telas que não carregam o CSS da Home. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { overflow-x: clip; }
+img, svg, video { max-width: 100%; }

@@ -6,6 +6,8 @@ import {
   HelpCircle,
   LayoutDashboard,
   LogOut,
+  Menu,
+  X,
   MessageSquareWarning,
 } from 'lucide-react';
 import { Logo } from '../../componentes/Logo/logo';
@@ -46,6 +48,7 @@ const depoimentosIniciais = [
 export function DashboardAdmin() {
   const [pendentes, setPendentes] = useState(depoimentosIniciais);
   const [feedback, setFeedback] = useState('');
+  const [menuAberto, setMenuAberto] = useState(false);
 
   const maiorValor = Math.max(...recomendados.map((item) => item.valor));
 
@@ -63,10 +66,21 @@ export function DashboardAdmin() {
   return (
     <div className="admin-layout">
       <aside className="admin-sidebar">
-        <div className="admin-sidebar-logo">
-          <Logo />
+        <div className="admin-topo">
+          <div className="admin-sidebar-logo">
+            <Logo />
+          </div>
+          <button
+            type="button"
+            className="admin-hamburguer"
+            aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={menuAberto}
+            onClick={() => setMenuAberto((aberto) => !aberto)}
+          >
+            {menuAberto ? <X size={26} /> : <Menu size={26} />}
+          </button>
         </div>
-        <nav className="admin-menu">
+        <nav className={`admin-menu${menuAberto ? ' aberto' : ''}`}>
           <a href="#dashboard" className="ativo">
             <LayoutDashboard size={20} /> Dashboard
           </a>
