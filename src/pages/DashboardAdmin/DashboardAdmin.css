@@ -256,3 +256,10 @@
   .admin-conteudo .tabela { min-width: 600px; }
   .admin-acoes > * { flex: 1; min-height: 48px; }
 }
+
+@media (min-width: 901px) {
+  .admin-hamburguer { display: none; }
+  .admin-menu { display: flex; }
+  .admin-sidebar { width: 280px; padding: 28px 20px; gap: 36px; }
+  .admin-stat-valor { font-size: 38px; }
+}

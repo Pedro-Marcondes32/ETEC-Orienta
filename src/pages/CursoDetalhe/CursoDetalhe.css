@@ -144,3 +144,9 @@
   .curso-acoes { flex-direction: column; }
   .curso-acoes > * { width: 100%; }
 }
+
+@media (min-width: 641px) {
+  .curso-abas { flex-wrap: wrap; overflow-x: visible; }
+  .curso-acoes { flex-direction: row; }
+  .curso-acoes > * { width: auto; }
+}

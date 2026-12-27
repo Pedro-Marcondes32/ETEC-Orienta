@@ -50,3 +50,6 @@
 html, body { margin: 0; padding: 0; }
 body { overflow-x: clip; }
 img, svg, video { max-width: 100%; }
+
+/* DESKTOP (27 dez 2026): base tipográfica fixa, sem escala global. */
+html { font-size: 16px; }

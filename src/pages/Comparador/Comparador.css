@@ -23,3 +23,7 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (min-width: 701px) {
+  .comparador-seletores { grid-template-columns: 1fr 1fr; }
+}

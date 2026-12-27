@@ -76,3 +76,7 @@
   .simulador-cursos li { font-size: 16px; flex-wrap: wrap; }
   .simulador-check { font-size: 16px; min-height: 44px; }
 }
+
+@media (min-width: 641px) {
+  .simulador-nota { font-size: 44px; }
+}

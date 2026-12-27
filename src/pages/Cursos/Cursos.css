@@ -55,3 +55,7 @@
   .cursos-filtros { flex-direction: column; gap: 14px; }
   .cursos-filtros .campo { min-width: 0; width: 100%; }
 }
+
+@media (min-width: 641px) {
+  .cursos-filtros { flex-direction: row; }
+}

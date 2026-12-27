@@ -34,3 +34,8 @@
   .logo-icone { width: 28px; height: 28px; }
   .logo-texto { font-size: 21px; }
 }
+
+@media (min-width: 641px) {
+  .logo-icone { width: 34px; height: 34px; }
+  .logo-texto { font-size: 26px; }
+}

@@ -148,3 +148,9 @@
   .quiz-resultado-acoes { flex-direction: column; }
   .quiz-resultado-acoes > *, .quiz-refazer { width: 100%; }
 }
+
+@media (min-width: 641px) {
+  .quiz-pergunta { font-size: 32px; }
+  .quiz-resultado-acoes { flex-direction: row; }
+  .quiz-resultado-acoes > *, .quiz-refazer { width: auto; }
+}

@@ -195,3 +195,10 @@
   .tabela tbody th { width: 30%; }
   .campo input, .campo select, .campo textarea { font-size: 16px; min-height: 48px; }
 }
+
+@media (min-width: 641px) {
+  .pagina-conteudo { padding: 48px 24px 64px; }
+  .pagina-conteudo h1 { font-size: 40px; }
+  .pagina-subtitulo { font-size: 19px; margin-bottom: 32px; }
+  .card { padding: 28px; }
+}

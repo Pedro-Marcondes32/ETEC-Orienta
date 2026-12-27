@@ -197,3 +197,18 @@
   .card-padrao h3 { font-size: 20px; }
   .card-padrao p, .info-curso { font-size: 16px; }
 }
+
+/* DESKTOP: hero/cards nos tamanhos originais acima do mobile. */
+@media (min-width: 641px) {
+  .hero-section, .secao-clara, .secao-branca { padding: 64px 24px; }
+  .hero-conteudo, .container-padrao { padding-left: 5%; padding-right: 5%; }
+  .hero-texto h1 { font-size: 66px; }
+  .hero-texto p { font-size: 27px; margin-bottom: 32px; }
+  .btn-vermelho { display: inline-block; width: auto; font-size: 28px; padding: 25px 32px; }
+  .ilustracao-card { padding: 32px; }
+  .container-padrao h2 { font-size: 35px; margin-bottom: 32px; }
+  .card-padrao { padding: 28px; }
+  .card-padrao h3 { font-size: 23px; }
+  .card-padrao p { font-size: 19px; }
+  .info-curso { font-size: 20px; }
+}
