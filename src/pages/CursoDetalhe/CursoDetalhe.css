@@ -1,0 +1,135 @@
+.curso-voltar {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--cor-primaria, #b20000);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 17px;
+}
+
+.curso-voltar:hover {
+  text-decoration: underline;
+}
+
+.curso-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  font-size: 18px;
+  color: var(--texto-secundario, #5a626a);
+  margin-bottom: 32px;
+}
+
+.curso-abas {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--borda-padrao, #dee2e6);
+  margin-bottom: 32px;
+}
+
+.curso-abas .aba {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  padding: 12px 18px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--texto-secundario, #5a626a);
+  cursor: pointer;
+}
+
+.curso-abas .aba:hover {
+  color: var(--texto-principal, #212529);
+}
+
+.curso-abas .aba.ativa {
+  color: var(--cor-primaria, #b20000);
+  border-bottom-color: var(--cor-primaria, #b20000);
+}
+
+.curso-secao-titulo {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.curso-texto {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--texto-secundario, #5a626a);
+  margin-bottom: 12px;
+}
+
+.curso-acoes {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.curso-modulo {
+  margin-bottom: 24px;
+}
+
+.curso-disciplinas {
+  list-style: none;
+}
+
+.curso-disciplinas li {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--borda-padrao, #dee2e6);
+  font-size: 18px;
+}
+
+.curso-disciplinas li:last-child {
+  border-bottom: none;
+}
+
+.curso-horas {
+  font-weight: 700;
+  color: var(--texto-secundario, #5a626a);
+  white-space: nowrap;
+}
+
+.curso-depoimentos {
+  grid-template-columns: repeat(2, 1fr);
+  margin-bottom: 24px;
+}
+
+.curso-depoimentos blockquote p {
+  font-size: 19px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.curso-depoimentos blockquote footer {
+  font-size: 15px;
+  color: var(--texto-secundario, #5a626a);
+}
+
+.curso-enviar {
+  width: auto;
+}
+
+.curso-feedback {
+  margin-bottom: 24px;
+}
+
+.curso-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+}
+
+@media (max-width: 900px) {
+  .curso-depoimentos {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,71 @@
+.simulador-grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.simulador-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.simulador-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.simulador-check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--cor-primaria, #b20000);
+  cursor: pointer;
+}
+
+.simulador-resultado h2 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.simulador-vazio {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--texto-secundario, #5a626a);
+}
+
+.simulador-nota {
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--cor-primaria, #b20000);
+  margin-bottom: 24px;
+}
+
+.simulador-cursos {
+  list-style: none;
+}
+
+.simulador-cursos li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--borda-padrao, #dee2e6);
+  font-size: 18px;
+}
+
+.simulador-cursos li:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 900px) {
+  .simulador-grade {
+    grid-template-columns: 1fr;
+  }
+}

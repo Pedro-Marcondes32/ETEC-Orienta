@@ -1,0 +1,25 @@
+.comparador-seletores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.comparador-aviso {
+  margin-bottom: 24px;
+}
+
+.tabela thead a {
+  color: var(--cor-primaria, #b20000);
+  text-decoration: none;
+}
+
+.tabela thead a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .comparador-seletores {
+    grid-template-columns: 1fr;
+  }
+}

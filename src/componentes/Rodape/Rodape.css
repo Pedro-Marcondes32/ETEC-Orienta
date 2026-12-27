@@ -1,0 +1,36 @@
+/* Mesmo rodapé que já existia na Home, agora compartilhado. */
+.footer {
+  background-color: var(--bg-escuro, #212529);
+  color: var(--texto-inverso, #ffffff);
+  padding: 48px 24px;
+}
+
+.footer-conteudo {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 5%;
+  padding-right: 5%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.footer p {
+  font-size: 14px;
+  color: #ced4da;
+}
+
+.footer-aviso {
+  font-size: 13px;
+  color: #868e96;
+}

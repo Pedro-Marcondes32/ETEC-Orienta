@@ -1,15 +1,39 @@
-import { Eye } from 'lucide-react';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Eye, EyeOff } from 'lucide-react';
 import { Logo } from '../../componentes/Logo/logo';
 import { BotaoVermelho } from '../../componentes/Botoes/Vermelho/BotaoVermelho';
+import '../paginas.css';
 import './Login.css';
 
-export function Login({ irParaHome }) {
+export function Login() {
+  const navegar = useNavigate();
+  const [email, setEmail] = useState('');
+  const [senha, setSenha] = useState('');
+  const [mostrarSenha, setMostrarSenha] = useState(false);
+  const [erro, setErro] = useState('');
+
+  function entrar(evento) {
+    evento.preventDefault();
+    // Validação só de front-end, sem backend: qualquer e-mail válido com
+    // senha de pelo menos 4 caracteres entra no painel de demonstração.
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setErro('Informe um e-mail válido.');
+      return;
+    }
+    if (senha.length < 4) {
+      setErro('A senha precisa ter pelo menos 4 caracteres.');
+      return;
+    }
+    setErro('');
+    navegar('/admin');
+  }
+
   return (
     <div className="login-page">
-      {/* Troque o <a> por este <button> */}
-      <button type="button" onClick={irParaHome} className="link-voltar">
+      <Link to="/" className="link-voltar">
         ← Voltar para o portal
-      </button>
+      </Link>
 
       {/* Card centralizado */}
       <div className="login-card">
@@ -19,33 +43,56 @@ export function Login({ irParaHome }) {
 
         <h2>Acesso Restrito — Coordenação</h2>
 
-        <form className="login-form">
+        <form className="login-form" onSubmit={entrar} noValidate>
           <div className="campo-grupo">
             <label htmlFor="email">E-mail</label>
-            <input 
-              type="email" 
-              id="email" 
-              placeholder="coordenacao@exemplo.sp.gov.br" 
+            <input
+              type="email"
+              id="email"
+              placeholder="coordenacao@exemplo.sp.gov.br"
+              value={email}
+              onChange={(evento) => setEmail(evento.target.value)}
+              autoComplete="email"
             />
           </div>
 
           <div className="campo-grupo">
             <label htmlFor="senha">Senha</label>
             <div className="input-senha-wrapper">
-              <input 
-                type="password" 
-                id="senha" 
-                placeholder="Digite sua senha" 
+              <input
+                type={mostrarSenha ? 'text' : 'password'}
+                id="senha"
+                placeholder="Digite sua senha"
+                value={senha}
+                onChange={(evento) => setSenha(evento.target.value)}
+                autoComplete="current-password"
               />
-              <button type="button" className="btn-olho" title="Mostrar senha">
-                <Eye size={18} color="#212529" />
+              <button
+                type="button"
+                className="btn-olho"
+                title={mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'}
+                aria-label={mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'}
+                onClick={() => setMostrarSenha(!mostrarSenha)}
+              >
+                {mostrarSenha ? (
+                  <EyeOff size={18} color="#212529" />
+                ) : (
+                  <Eye size={18} color="#212529" />
+                )}
               </button>
             </div>
           </div>
 
+          {erro && <p className="erro-form">{erro}</p>}
+
           <div className="login-botao">
-            <BotaoVermelho>Entrar no Painel</BotaoVermelho>
+            <BotaoVermelho type="submit">Entrar no Painel</BotaoVermelho>
           </div>
+
+          <p className="aviso">
+            Acesso de demonstração (sem backend): use qualquer e-mail válido
+            e uma senha com 4 ou mais caracteres.
+          </p>
         </form>
       </div>
     </div>

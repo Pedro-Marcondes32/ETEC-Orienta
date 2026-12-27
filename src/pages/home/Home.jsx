@@ -1,30 +1,15 @@
-import { Code, Briefcase, FlaskConical, GraduationCap } from 'lucide-react';
-import { Logo } from '../../componentes/Logo/logo';
+import { Link } from 'react-router-dom';
+import { Code, Briefcase, FlaskConical } from 'lucide-react';
+import { Navbar } from '../../componentes/Navbar/Navbar';
+import { Rodape } from '../../componentes/Rodape/Rodape';
 import { BotaoBranco } from '../../componentes/Botoes/Branco/BotaoBranco';
 import './Home.css';
 
 
-export function Home({ irParaLogin }) {
+export function Home() {
   return (
     <div className="home-container">
-      <header className="navbar">
-        <div className="navbar-conteudo">
-          <Logo />
-
-          <nav className="navbar-links">
-            <a href="#" className="ativo">Início</a>
-            <a href="#">Cursos</a>
-            <a href="#">Quiz Vocacional</a>
-            <a href="#">Comparador</a>
-            <a href="#">Simulador de Nota</a>
-          </nav>
-
-          {/* Troque o <a> por este <button> */}
-          <button type="button" onClick={irParaLogin} className="btn-area-restrita">
-            Área Restrita
-          </button>
-        </div>
-      </header>
+      <Navbar />
 
       {/* 2. BANNER PRINCIPAL */}
       <section className="hero-section">
@@ -36,8 +21,7 @@ export function Home({ irParaLogin }) {
               antes de se inscrever no Vestibulinho.
             </p>
             <div className="hero-acao">
-                <button type="button" className="btn-vermelho">Fazer Teste Vocacional Agora
-    </button>
+                <Link to="/quiz" className="btn-vermelho">Fazer Teste Vocacional Agora</Link>
             </div>
           </div>
 
@@ -99,7 +83,7 @@ export function Home({ irParaLogin }) {
                 <h3>Desenvolvimento de Sistemas</h3>
                 <p className="info-curso">3 semestres · Tarde ou Noite</p>
               </div>
-              <BotaoBranco>Ver detalhes</BotaoBranco>
+              <BotaoBranco to="/cursos/desenvolvimento-de-sistemas">Ver detalhes</BotaoBranco>
             </div>
 
             <div className="card-padrao card-curso">
@@ -108,7 +92,7 @@ export function Home({ irParaLogin }) {
                 <h3>Administração</h3>
                 <p className="info-curso">3 semestres · Manhã ou Noite</p>
               </div>
-              <BotaoBranco>Ver detalhes</BotaoBranco>
+              <BotaoBranco to="/cursos/administracao">Ver detalhes</BotaoBranco>
             </div>
 
             <div className="card-padrao card-curso">
@@ -117,25 +101,13 @@ export function Home({ irParaLogin }) {
                 <h3>Química</h3>
                 <p className="info-curso">3 semestres · Noite</p>
               </div>
-              <BotaoBranco>Ver detalhes</BotaoBranco>
+              <BotaoBranco to="/cursos/quimica">Ver detalhes</BotaoBranco>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. RODAPÉ */}
-      <footer className="footer">
-        <div className="footer-conteudo">
-          <div className="footer-logo">
-            <GraduationCap size={24} color="#FFFFFF" />
-            <span>ETEC Orienta</span>
-          </div>
-          <p>ETEC · Centro Paula Souza · Governo do Estado de São Paulo</p>
-          <p className="footer-aviso">
-            Projeto acadêmico, sem vínculo oficial. Confirme as informações no edital do Vestibulinho.
-          </p>
-        </div>
-      </footer>
+      <Rodape />
     </div>
   );
 }

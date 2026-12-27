@@ -23,3 +23,9 @@
 .btn-etec:active {
   transform: scale(0.98);
 }
+
+.btn-etec:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}

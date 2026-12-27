@@ -1,0 +1,77 @@
+/* Mesmos estilos da navbar que já existiam na Home, agora compartilhados
+   por todas as páginas. Em telas menores os links quebram para uma
+   segunda linha em vez de sumir, para a navegação continuar acessível. */
+.navbar {
+  background-color: var(--bg-principal, #ffffff);
+  border-bottom: 1px solid var(--borda-padrao, #dee2e6);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-conteudo {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 16px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 38px;
+  flex-wrap: wrap;
+}
+
+.navbar-links a {
+  text-decoration: none;
+  color: var(--texto-secundario, #5a626a);
+  font-size: 25px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.navbar-links a:hover,
+.navbar-links a.ativo {
+  color: var(--cor-primaria, #b20000);
+  font-weight: 700;
+}
+
+.btn-area-restrita {
+  text-decoration: none;
+  color: var(--texto-principal, #212529);
+  font-size: 22px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border: 1px solid var(--borda-padrao, #dee2e6);
+  border-radius: 8px;
+  transition: background-color 0.2s;
+  background-color: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-area-restrita:hover {
+  background-color: var(--bg-secundario, #f8f9fa);
+}
+
+@media (max-width: 900px) {
+  .navbar-links {
+    order: 3;
+    width: 100%;
+    gap: 18px;
+  }
+
+  .navbar-links a {
+    font-size: 17px;
+  }
+
+  .btn-area-restrita {
+    font-size: 16px;
+    padding: 8px 12px;
+  }
+}
