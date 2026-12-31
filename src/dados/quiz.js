@@ -109,7 +109,7 @@ export const perguntas = [
 
 // Calcula a compatibilidade (%) de cada curso com as respostas.
 // respostas: array com o índice da alternativa escolhida em cada pergunta.
-export function calcularResultado(respostas, cursos) {
+export function calcularResultado(respostas, cursos, perguntasUsadas = perguntas) {
   const pontos = {};
   const maximo = {};
   cursos.forEach((curso) => {
@@ -117,7 +117,7 @@ export function calcularResultado(respostas, cursos) {
     maximo[curso.slug] = 0;
   });
 
-  perguntas.forEach((pergunta, indice) => {
+  perguntasUsadas.forEach((pergunta, indice) => {
     cursos.forEach((curso) => {
       maximo[curso.slug] += Math.max(
         ...pergunta.opcoes.map((opcao) => opcao.pontos[curso.slug] ?? 0),

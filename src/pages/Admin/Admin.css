@@ -1,0 +1,136 @@
+/* Telas novas do admin (PDF de 31 dez 2026), seguindo o visual da
+   sidebar escura e os padrões de paginas.css/DashboardAdmin.css. */
+
+.admin-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.admin-cabecalho h1 { margin-bottom: 0; }
+.admin-cabecalho-acoes { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.admin-btn-primario,
+.admin-btn-secundario,
+.admin-btn-perigo {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+.admin-btn-primario { background-color: var(--cor-primaria, #b20000); color: #fff; }
+.admin-btn-primario:hover { filter: brightness(0.92); }
+.admin-btn-secundario {
+  background-color: #fff;
+  color: var(--texto-principal, #212529);
+  border-color: var(--borda-padrao, #dee2e6);
+}
+.admin-btn-secundario:hover { background-color: var(--bg-secundario, #f8f9fa); }
+.admin-btn-perigo { background-color: var(--status-perigo, #dc3545); color: #fff; }
+.admin-btn-perigo:hover { filter: brightness(0.92); }
+
+.admin-filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+  align-items: end;
+}
+
+.admin-link-acao {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 4px;
+  color: var(--cor-primaria, #b20000);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.admin-link-acao.perigo { color: var(--status-perigo, #dc3545); }
+.admin-link-acao:hover { text-decoration: underline; }
+
+.admin-ordem { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
+.admin-ordem button {
+  width: 34px; height: 34px;
+  border: 1px solid var(--borda-padrao, #dee2e6);
+  background: #fff; border-radius: 8px; cursor: pointer;
+  font-size: 15px; line-height: 1;
+}
+.admin-ordem button:disabled { opacity: 0.35; cursor: default; }
+
+.admin-form { display: flex; flex-direction: column; gap: 20px; }
+.admin-form-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.admin-form h2 { margin-bottom: 4px; }
+
+.admin-grade-linha {
+  display: grid;
+  grid-template-columns: 150px 1fr 170px auto;
+  gap: 12px;
+  align-items: end;
+}
+.admin-alternativa-linha {
+  display: grid;
+  grid-template-columns: 1fr 260px 110px auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.admin-abas { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.admin-aba {
+  font-family: inherit; font-size: 16px; font-weight: 700;
+  padding: 10px 20px; border-radius: 999px; cursor: pointer;
+  background: #fff; color: var(--texto-secundario, #5a626a);
+  border: 1px solid var(--borda-padrao, #dee2e6);
+}
+.admin-aba.ativa { background: var(--bg-escuro, #212529); color: #fff; border-color: var(--bg-escuro, #212529); }
+
+.admin-depoimento-cards { display: flex; flex-direction: column; gap: 16px; }
+.admin-depoimento-topo {
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px;
+}
+.admin-depoimento-topo strong { font-size: 18px; }
+.admin-depoimento-texto { font-size: 17px; line-height: 1.5; margin-bottom: 16px; }
+
+.admin-modal-fundo {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.admin-modal {
+  background: #fff; border-radius: 12px; padding: 32px;
+  max-width: 480px; width: 100%;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+.admin-modal h2 { font-size: 24px; margin-bottom: 14px; }
+.admin-modal p { font-size: 17px; line-height: 1.55; margin-bottom: 24px; }
+.admin-modal-acoes { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
+
+.admin-respostas { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+.admin-respostas li { list-style: none; }
+.admin-respostas .pergunta { font-weight: 700; margin-bottom: 2px; }
+.admin-respostas .alternativa { color: var(--texto-secundario, #5a626a); }
+
+@media (max-width: 900px) {
+  .admin-grade-linha, .admin-alternativa-linha { grid-template-columns: 1fr; }
+  .admin-cabecalho-acoes > * { flex: 1; min-height: 48px; }
+  .admin-modal-acoes > * { flex: 1; min-height: 48px; }
+  .admin-ordem button { width: 44px; height: 44px; }
+}

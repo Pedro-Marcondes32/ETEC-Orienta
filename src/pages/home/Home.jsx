@@ -1,13 +1,26 @@
 import { Link } from 'react-router-dom';
 import { Code, Bot, HeartPulse } from 'lucide-react';
 import { instituicao } from '../../dados/cursos';
+import { useDados } from '../../dados/contexto';
 import { Navbar } from '../../componentes/Navbar/Navbar';
 import { Rodape } from '../../componentes/Rodape/Rodape';
 import { BotaoBranco } from '../../componentes/Botoes/Branco/BotaoBranco';
 import './Home.css';
 
 
+const DESTAQUES = [
+  'desenvolvimento-de-sistemas-mtec-pi',
+  'mecatronica-ams',
+  'enfermagem',
+];
+const ICONES_DESTAQUE = [Code, Bot, HeartPulse];
+
 export function Home() {
+  const { cursosPublicos } = useDados();
+  const destaques = [
+    ...DESTAQUES.map((slug) => cursosPublicos.find((c) => c.slug === slug)).filter(Boolean),
+    ...cursosPublicos.filter((c) => !DESTAQUES.includes(c.slug)),
+  ].slice(0, 3);
   return (
     <div className="home-container">
       <Navbar />
@@ -79,32 +92,22 @@ export function Home() {
           <h2>Cursos em Destaque</h2>
 
           <div className="grid-3-colunas">
-            <div className="card-padrao card-curso">
-              <div>
-                <Code size={28} color="#B20000" className="icone-curso" />
-                <h3>Desenvolvimento de Sistemas (M-Tec-PI)</h3>
-                <p className="info-curso">3 anos · Integral · 40 vagas</p>
-              </div>
-              <BotaoBranco to="/cursos/desenvolvimento-de-sistemas-mtec-pi">Ver detalhes</BotaoBranco>
-            </div>
-
-            <div className="card-padrao card-curso">
-              <div>
-                <Bot size={28} color="#B20000" className="icone-curso" />
-                <h3>Mecatrônica (AMS)</h3>
-                <p className="info-curso">3 anos · Manhã · 40 vagas</p>
-              </div>
-              <BotaoBranco to="/cursos/mecatronica-ams">Ver detalhes</BotaoBranco>
-            </div>
-
-            <div className="card-padrao card-curso">
-              <div>
-                <HeartPulse size={28} color="#B20000" className="icone-curso" />
-                <h3>Enfermagem</h3>
-                <p className="info-curso">4 semestres · Noite · 40 vagas</p>
-              </div>
-              <BotaoBranco to="/cursos/enfermagem">Ver detalhes</BotaoBranco>
-            </div>
+            {destaques.map((curso, indice) => {
+              const Icone = ICONES_DESTAQUE[indice] ?? Code;
+              return (
+                <div key={curso.slug} className="card-padrao card-curso">
+                  <div>
+                    <Icone size={28} color="#B20000" className="icone-curso" />
+                    <h3>{curso.nome}</h3>
+                    <p className="info-curso">
+                      {curso.duracao} · {curso.periodo}
+                      {curso.vagas ? ` · ${curso.vagas} vagas` : ''}
+                    </p>
+                  </div>
+                  <BotaoBranco to={`/cursos/${curso.slug}`}>Ver detalhes</BotaoBranco>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

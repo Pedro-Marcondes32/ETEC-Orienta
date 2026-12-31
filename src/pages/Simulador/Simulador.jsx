@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Navbar } from '../../componentes/Navbar/Navbar';
 import { Rodape } from '../../componentes/Rodape/Rodape';
 import { BotaoVermelho } from '../../componentes/Botoes/Vermelho/BotaoVermelho';
-import { cursos } from '../../dados/cursos';
+import { useDados } from '../../dados/contexto';
 import '../paginas.css';
 import './Simulador.css';
 
@@ -21,6 +21,7 @@ function classificar(nota, curso) {
 }
 
 export function Simulador() {
+  const { cursosPublicos: cursos } = useDados();
   const [acertos, setAcertos] = useState(35);
   const [escolaPublica, setEscolaPublica] = useState(true);
   const [afrodescendente, setAfrodescendente] = useState(false);

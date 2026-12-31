@@ -1,19 +1,34 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Navbar } from '../../componentes/Navbar/Navbar';
 import { Rodape } from '../../componentes/Rodape/Rodape';
 import { BotaoVermelho } from '../../componentes/Botoes/Vermelho/BotaoVermelho';
 import { BotaoBranco } from '../../componentes/Botoes/Branco/BotaoBranco';
-import { cursos } from '../../dados/cursos';
-import { perguntas, calcularResultado } from '../../dados/quiz';
+import { calcularResultado } from '../../dados/quiz';
+import { useDados } from '../../dados/contexto';
+import { novoId } from '../../dados/util';
 import '../paginas.css';
 import './Quiz.css';
 
 export function Quiz() {
+  const { cursosPublicos, perguntasAtivas: perguntas, registrarTeste } = useDados();
+  const registrado = useRef(false);
   const [atual, setAtual] = useState(0);
   const [respostas, setRespostas] = useState(Array(perguntas.length).fill(null));
   const [terminou, setTerminou] = useState(false);
 
   const pergunta = perguntas[atual];
+  if (perguntas.length === 0) {
+    return (
+      <div className="pagina">
+        <Navbar />
+        <main className="pagina-conteudo">
+          <h1>Quiz Vocacional</h1>
+          <p className="pagina-subtitulo">O quiz está temporariamente indisponível.</p>
+        </main>
+        <Rodape />
+      </div>
+    );
+  }
   const progresso = Math.round(((atual + 1) / perguntas.length) * 100);
   const selecionada = respostas[atual];
 
@@ -27,6 +42,24 @@ export function Quiz() {
 
   function avancar() {
     if (atual === perguntas.length - 1) {
+      if (!registrado.current) {
+        registrado.current = true;
+        const resultadoFinal = calcularResultado(
+          respostas,
+          cursosPublicos.filter((curso) => !curso.ofertaAlternada),
+          perguntas,
+        );
+        registrarTeste({
+          id: novoId('teste'),
+          data: new Date().toISOString(),
+          cursoSlug: resultadoFinal[0].curso.slug,
+          compatibilidade: resultadoFinal[0].compatibilidade,
+          respostas: perguntas.map((pergunta, indice) => ({
+            pergunta: pergunta.texto,
+            alternativa: pergunta.opcoes[respostas[indice]]?.texto ?? '',
+          })),
+        });
+      }
       setTerminou(true);
     } else {
       setAtual(atual + 1);
@@ -34,6 +67,7 @@ export function Quiz() {
   }
 
   function refazer() {
+    registrado.current = false;
     setRespostas(Array(perguntas.length).fill(null));
     setAtual(0);
     setTerminou(false);
@@ -42,7 +76,8 @@ export function Quiz() {
   if (terminou) {
     const resultado = calcularResultado(
       respostas,
-      cursos.filter((curso) => !curso.ofertaAlternada),
+      cursosPublicos.filter((curso) => !curso.ofertaAlternada),
+      perguntas,
     );
     const [primeiro, ...outros] = resultado;
 

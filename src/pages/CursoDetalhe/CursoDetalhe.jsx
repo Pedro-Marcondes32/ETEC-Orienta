@@ -3,7 +3,8 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { Navbar } from '../../componentes/Navbar/Navbar';
 import { Rodape } from '../../componentes/Rodape/Rodape';
 import { BotaoVermelho } from '../../componentes/Botoes/Vermelho/BotaoVermelho';
-import { buscarCurso } from '../../dados/cursos';
+import { useDados } from '../../dados/contexto';
+import { novoId } from '../../dados/util';
 import '../paginas.css';
 import './CursoDetalhe.css';
 
@@ -15,7 +16,11 @@ const abas = [
 
 export function CursoDetalhe() {
   const { slug } = useParams();
-  const curso = buscarCurso(slug);
+  const { cursosPublicos, depoimentos, salvarDepoimento } = useDados();
+  const curso = cursosPublicos.find((c) => c.slug === slug);
+  const depoimentosAprovados = depoimentos.filter(
+    (d) => d.cursoSlug === slug && d.status === 'aprovado',
+  );
   const [abaAtiva, setAbaAtiva] = useState('visao-geral');
   const [mostrarForm, setMostrarForm] = useState(false);
   const [depoimentoEnviado, setDepoimentoEnviado] = useState(false);
@@ -26,8 +31,18 @@ export function CursoDetalhe() {
 
   function enviarDepoimento(evento) {
     evento.preventDefault();
-    // Sem backend por enquanto: o depoimento só é registrado nesta tela
-    // e, no fluxo real, iria para a moderação do painel admin.
+    const dados = new FormData(evento.currentTarget);
+    const nome = String(dados.get('nome') ?? '').trim();
+    const turma = String(dados.get('turma') ?? '').trim();
+    salvarDepoimento({
+      id: novoId('depoimento'),
+      autor: turma ? `${nome}, ${turma}` : nome,
+      cursoSlug: curso.slug,
+      texto: String(dados.get('texto') ?? '').trim(),
+      status: 'pendente',
+      enviadoEm: new Date().toISOString().slice(0, 10),
+      motivoRecusa: '',
+    });
     setDepoimentoEnviado(true);
     setMostrarForm(false);
   }
@@ -138,6 +153,19 @@ export function CursoDetalhe() {
                 </li>
               )}
             </ul>
+            {curso.grade?.length > 0 && (
+              <>
+                <h3 className="curso-secao-titulo">Grade Curricular</h3>
+                <ul className="curso-disciplinas">
+                  {curso.grade.map((materia, indice) => (
+                    <li key={indice}>
+                      <span>{materia.modulo} · {materia.materia}</span>
+                      <span className="curso-horas">{materia.carga}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             <p className="aviso">
               A grade curricular detalhada (disciplinas e cargas horárias)
               deve ser confirmada no site oficial da ETEC MAM
@@ -149,14 +177,14 @@ export function CursoDetalhe() {
         {abaAtiva === 'depoimentos' && (
           <section>
             <h2 className="curso-secao-titulo">Depoimentos de Ex-alunos</h2>
-            {curso.depoimentos.length === 0 ? (
+            {depoimentosAprovados.length === 0 ? (
               <p className="curso-texto">
                 Ainda não há depoimentos aprovados para este curso.
               </p>
             ) : (
               <div className="grade-cards curso-depoimentos">
-                {curso.depoimentos.map((depoimento) => (
-                  <blockquote key={depoimento.texto} className="card">
+                {depoimentosAprovados.map((depoimento) => (
+                  <blockquote key={depoimento.id} className="card">
                     <p>“{depoimento.texto}”</p>
                     <footer>{depoimento.autor}</footer>
                   </blockquote>
@@ -185,16 +213,17 @@ export function CursoDetalhe() {
               <form className="card curso-form" onSubmit={enviarDepoimento}>
                 <div className="campo">
                   <label htmlFor="dep-nome">Seu nome</label>
-                  <input id="dep-nome" required placeholder="Ex.: Maria Silva" />
+                  <input id="dep-nome" name="nome" required placeholder="Ex.: Maria Silva" />
                 </div>
                 <div className="campo">
                   <label htmlFor="dep-turma">Turma / ano</label>
-                  <input id="dep-turma" placeholder="Ex.: turma 2024" />
+                  <input id="dep-turma" name="turma" placeholder="Ex.: turma 2024" />
                 </div>
                 <div className="campo">
                   <label htmlFor="dep-texto">Depoimento</label>
                   <textarea
                     id="dep-texto"
+                    name="texto"
                     required
                     rows={4}
                     placeholder="Conte como foi sua experiência no curso"

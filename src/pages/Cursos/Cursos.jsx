@@ -17,7 +17,7 @@ import {
 import { Navbar } from '../../componentes/Navbar/Navbar';
 import { Rodape } from '../../componentes/Rodape/Rodape';
 import { BotaoBranco } from '../../componentes/Botoes/Branco/BotaoBranco';
-import { cursos } from '../../dados/cursos';
+import { useDados } from '../../dados/contexto';
 import '../paginas.css';
 import './Cursos.css';
 
@@ -39,6 +39,7 @@ const icones = {
 };
 
 export function Cursos() {
+  const { cursosPublicos: cursos } = useDados();
   const [busca, setBusca] = useState('');
   const [grupo, setGrupo] = useState('todos');
 

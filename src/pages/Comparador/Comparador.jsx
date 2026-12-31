@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Navbar } from '../../componentes/Navbar/Navbar';
 import { Rodape } from '../../componentes/Rodape/Rodape';
-import { buscarCurso, cursos } from '../../dados/cursos';
+import { useDados } from '../../dados/contexto';
 import '../paginas.css';
 import './Comparador.css';
 
@@ -19,11 +19,11 @@ const criterios = [
   { rotulo: 'Demanda no Vestibulinho', valor: (curso) => curso.concorrencia },
 ];
 
-function slugValido(slug, padrao) {
-  return buscarCurso(slug) ? slug : padrao;
-}
-
 export function Comparador() {
+  const { cursosPublicos: cursos } = useDados();
+  const buscarCurso = (slug) => cursos.find((c) => c.slug === slug);
+  const slugValido = (slug, padrao) =>
+    buscarCurso(slug) ? slug : (buscarCurso(padrao) ? padrao : cursos[0]?.slug);
   const [parametros] = useSearchParams();
   const [slugA, setSlugA] = useState(() =>
     slugValido(parametros.get('a'), 'desenvolvimento-de-sistemas-mtec-pi'),
@@ -32,8 +32,8 @@ export function Comparador() {
     slugValido(parametros.get('b'), 'desenvolvimento-de-sistemas-ams'),
   );
 
-  const cursoA = buscarCurso(slugA);
-  const cursoB = buscarCurso(slugB);
+  const cursoA = buscarCurso(slugA) ?? cursos[0];
+  const cursoB = buscarCurso(slugB) ?? cursos[1] ?? cursos[0];
 
   return (
     <div className="pagina">
