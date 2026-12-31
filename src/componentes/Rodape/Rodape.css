@@ -2,7 +2,7 @@
 .footer {
   background-color: var(--bg-escuro, #212529);
   color: var(--texto-inverso, #ffffff);
-  padding: 48px 24px;
+  padding: 32px 24px;
 }
 
 .footer-conteudo {
@@ -20,7 +20,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 800;
   margin-bottom: 8px;
 }
@@ -37,13 +37,13 @@
 
 /* RESPONSIVIDADE MOBILE (27 dez 2026) */
 @media (max-width: 640px) {
-  .footer { padding: 32px 16px; }
+  .footer { padding: 26px 16px; }
   .footer-conteudo { padding-left: 0; padding-right: 0; }
 }
 
 @media (min-width: 641px) {
-  .footer { padding: 48px 24px; }
+  .footer { padding: 32px 24px; }
   .footer-conteudo { padding-left: 5%; padding-right: 5%; }
-  .footer-logo { font-size: 20px; }
+  .footer-logo { font-size: 17px; }
   .footer p { font-size: 14px; }
 }

@@ -1,63 +1,81 @@
 .curso-voltar {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   margin-bottom: 16px;
-  color: var(--cor-primaria, #b20000);
+  color: var(--texto-principal, #212529);
+  background-color: #ffffff;
+  border: 1.5px solid #adb5bd;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  padding: 8px 16px;
+  min-height: 40px;
   font-weight: 700;
   text-decoration: none;
-  font-size: 17px;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .curso-voltar:hover {
-  text-decoration: underline;
+  background-color: var(--bg-secundario, #f8f9fa);
+  border-color: var(--cor-primaria, #b20000);
+  color: var(--cor-primaria, #b20000);
 }
+
+.curso-voltar:focus-visible { outline: 3px solid rgba(178,0,0,0.3); outline-offset: 2px; }
 
 .curso-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 32px;
-  font-size: 18px;
+  gap: 8px 24px;
+  font-size: 15px;
   color: var(--texto-secundario, #5a626a);
-  margin-bottom: 32px;
+  margin-bottom: 22px;
 }
 
 .curso-abas {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  border-bottom: 2px solid var(--borda-padrao, #dee2e6);
-  margin-bottom: 32px;
+  margin-bottom: 22px;
 }
 
 .curso-abas .aba {
-  background: none;
-  border: none;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -2px;
-  padding: 12px 18px;
+  background-color: #ffffff;
+  border: 1.5px solid #adb5bd;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  padding: 9px 14px;
+  min-height: 42px;
   font-family: inherit;
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--texto-secundario, #5a626a);
   cursor: pointer;
 }
 
 .curso-abas .aba:hover {
-  color: var(--texto-principal, #212529);
+  color: var(--cor-primaria, #b20000);
+  border-color: var(--cor-primaria, #b20000);
+  background-color: var(--cor-primaria-suave, #fdecec);
 }
 
+.curso-abas .aba:focus-visible { outline: 3px solid rgba(178,0,0,0.3); outline-offset: 2px; }
+
 .curso-abas .aba.ativa {
-  color: var(--cor-primaria, #b20000);
-  border-bottom-color: var(--cor-primaria, #b20000);
+  color: #ffffff;
+  background-color: var(--cor-primaria, #b20000);
+  border-color: var(--cor-primaria, #b20000);
 }
 
 .curso-secao-titulo {
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 800;
   margin-bottom: 16px;
 }
 
 .curso-texto {
-  font-size: 18px;
+  font-size: 15.5px;
   line-height: 1.6;
   color: var(--texto-secundario, #5a626a);
   margin-bottom: 12px;
@@ -65,9 +83,9 @@
 
 .curso-acoes {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
-  margin-top: 24px;
+  margin-top: 18px;
 }
 
 .curso-modulo {
@@ -82,9 +100,9 @@
   display: flex;
   justify-content: space-between;
   gap: 24px;
-  padding: 14px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--borda-padrao, #dee2e6);
-  font-size: 18px;
+  font-size: 15px;
 }
 
 .curso-disciplinas li:last-child {
@@ -103,7 +121,7 @@
 }
 
 .curso-depoimentos blockquote p {
-  font-size: 19px;
+  font-size: 16px;
   line-height: 1.5;
   margin-bottom: 12px;
 }
@@ -124,8 +142,8 @@
 .curso-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  max-width: 640px;
+  gap: 16px;
+  max-width: 600px;
 }
 
 @media (max-width: 900px) {
@@ -137,10 +155,10 @@
 /* RESPONSIVIDADE MOBILE (27 dez 2026) */
 @media (max-width: 640px) {
   .curso-abas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .curso-abas .aba { white-space: nowrap; font-size: 16px; padding: 12px 12px; min-height: 48px; }
-  .curso-meta { font-size: 16px; gap: 8px 18px; }
-  .curso-texto { font-size: 16px; }
-  .curso-disciplinas li { font-size: 16px; gap: 12px; }
+  .curso-abas .aba { white-space: nowrap; font-size: 14.5px; padding: 10px 12px; min-height: 44px; }
+  .curso-meta { font-size: 14.5px; gap: 8px 18px; }
+  .curso-texto { font-size: 15px; }
+  .curso-disciplinas li { font-size: 14.5px; gap: 12px; }
   .curso-acoes { flex-direction: column; }
   .curso-acoes > * { width: 100%; }
 }

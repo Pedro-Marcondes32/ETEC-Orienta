@@ -5,9 +5,10 @@
   background-color: var(--cor-primaria, #B20000);
   color: var(--texto-inverso, #FFFFFF);
   font-family: var(--fonte-principal, 'Inter', sans-serif);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
-  padding: 16px 32px;
+  padding: 11px 22px;
+  min-height: 44px;
   border: none;
   border-radius: 10px;
   text-decoration: none;
@@ -18,6 +19,11 @@
 
 .btn-etec:hover {
   background-color: var(--cor-primaria-hover, #8E0000);
+}
+
+.btn-etec:focus-visible {
+  outline: 3px solid rgba(178, 0, 0, 0.35);
+  outline-offset: 2px;
 }
 
 .btn-etec:active {

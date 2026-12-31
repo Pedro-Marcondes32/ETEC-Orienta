@@ -1,46 +1,46 @@
 .simulador-grade {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: 18px;
   align-items: start;
 }
 
 .simulador-form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
 }
 
 .simulador-check {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 18px;
+  font-size: 15.5px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .simulador-check input {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   accent-color: var(--cor-primaria, #b20000);
   cursor: pointer;
 }
 
 .simulador-resultado h2 {
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 800;
   margin-bottom: 16px;
 }
 
 .simulador-vazio {
-  font-size: 17px;
+  font-size: 15px;
   line-height: 1.5;
   color: var(--texto-secundario, #5a626a);
 }
 
 .simulador-nota {
-  font-size: 44px;
+  font-size: 34px;
   font-weight: 800;
   color: var(--cor-primaria, #b20000);
   margin-bottom: 24px;
@@ -55,9 +55,9 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 14px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--borda-padrao, #dee2e6);
-  font-size: 18px;
+  font-size: 15px;
 }
 
 .simulador-cursos li:last-child {
@@ -72,11 +72,11 @@
 
 /* RESPONSIVIDADE MOBILE (27 dez 2026) */
 @media (max-width: 640px) {
-  .simulador-nota { font-size: 34px; }
-  .simulador-cursos li { font-size: 16px; flex-wrap: wrap; }
-  .simulador-check { font-size: 16px; min-height: 44px; }
+  .simulador-nota { font-size: 28px; }
+  .simulador-cursos li { font-size: 14.5px; flex-wrap: wrap; }
+  .simulador-check { font-size: 15px; min-height: 44px; }
 }
 
 @media (min-width: 641px) {
-  .simulador-nota { font-size: 44px; }
+  .simulador-nota { font-size: 34px; }
 }

@@ -13,52 +13,63 @@
 
 .link-voltar {
   position: absolute;
-  top: 28px;
-  left: 32px;
-  color: var(--cor-primaria, #B20000);
-  font-size: 25px;
-  font-weight: 600;
-  text-decoration: underline;
-  transition: opacity 0.2s;
-  background-color: transparent;
-  border:none
+  top: 20px;
+  left: 24px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--texto-principal, #212529);
+  background-color: #ffffff;
+  border: 1.5px solid #adb5bd;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  padding: 8px 16px;
+  min-height: 40px;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .link-voltar:hover {
-  opacity: 0.8;
+  background-color: var(--bg-secundario, #f8f9fa);
+  border-color: var(--cor-primaria, #b20000);
+  color: var(--cor-primaria, #b20000);
 }
+
+.link-voltar:focus-visible { outline: 3px solid rgba(178,0,0,0.3); outline-offset: 2px; }
 
 .login-card {
   width: 100%;
-  max-width: 1000px;
+  max-width: 460px;
   background-color: var(--bg-principal, #FFFFFF);
   border-radius: 16px;
-  padding: 50px 46px;
+  padding: 32px 30px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
 }
 
 /* Ajusta o tamanho da logo dentro do card para ficar proporcional à imagem */
 .login-logo .logo-icone {
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
 }
 
 .login-logo .logo-texto {
-  font-size: 30px;
+  font-size: 22px;
 }
 
 .login-card h2 {
-  font-size: 30px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--texto-principal, #212529);
-  margin-top: 20px;
-  margin-bottom: 24px;
+  margin-top: 16px;
+  margin-bottom: 18px;
 }
 
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .campo-grupo {
@@ -68,15 +79,15 @@
 }
 
 .campo-grupo label {
-  font-size: 25px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--texto-principal, #212529);
 }
 
 .campo-grupo input {
   width: 100%;
-  padding: 13px 16px;
-  font-size: 20px;
+  padding: 11px 12px;
+  font-size: 15.5px;
   font-family: var(--fonte-principal, 'Inter', sans-serif);
   color: var(--texto-principal, #212529);
   background-color: var(--bg-principal, #FFFFFF);
@@ -124,22 +135,22 @@
 
 .login-botao .btn-etec {
   width: 100%;
-  padding: 20px;
+  padding: 12px;
 }
 
 /* RESPONSIVIDADE MOBILE (27 dez 2026) */
 @media (max-width: 640px) {
-  .login-page { padding: 72px 16px 24px; align-items: flex-start; }
-  .link-voltar { top: 18px; left: 16px; font-size: 17px; }
-  .login-card { padding: 28px 20px; }
-  .login-logo .logo-texto { font-size: 24px; }
-  .login-card h2 { font-size: 23px; }
-  .campo-grupo label { font-size: 17px; }
-  .campo-grupo input { font-size: 16px; min-height: 50px; }
+  .login-page { padding: 76px 16px 24px; align-items: flex-start; }
+  .link-voltar { top: 16px; left: 16px; font-size: 14.5px; min-height: 44px; }
+  .login-card { padding: 24px 18px; }
+  .login-logo .logo-texto { font-size: 20px; }
+  .login-card h2 { font-size: 20px; }
+  .campo-grupo label { font-size: 15px; }
+  .campo-grupo input { font-size: 16px; min-height: 46px; }
   .btn-olho { min-width: 44px; min-height: 44px; }
 }
 
 @media (min-width: 641px) {
-  .login-card h2 { font-size: 30px; }
-  .campo-grupo label { font-size: 25px; }
+  .login-card h2 { font-size: 22px; }
+  .campo-grupo label { font-size: 15px; }
 }

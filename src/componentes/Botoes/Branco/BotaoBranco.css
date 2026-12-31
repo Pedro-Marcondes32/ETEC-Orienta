@@ -6,10 +6,11 @@
   background-color: var(--bg-principal, #FFFFFF);
   color: var(--texto-principal, #212529);
   font-family: var(--fonte-principal, 'Inter', sans-serif);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
-  padding: 14px 24px;
-  border: 1px solid #CED4DA;
+  padding: 10px 20px;
+  min-height: 44px;
+  border: 1.5px solid #ADB5BD;
   border-radius: 10px;
   text-decoration: none;
   cursor: pointer;
@@ -20,6 +21,11 @@
 .btn-secundario:hover {
   background-color: var(--bg-secundario, #F8F9FA);
   border-color: #ADB5BD;
+}
+
+.btn-secundario:focus-visible {
+  outline: 3px solid rgba(178, 0, 0, 0.3);
+  outline-offset: 2px;
 }
 
 .btn-secundario:active {

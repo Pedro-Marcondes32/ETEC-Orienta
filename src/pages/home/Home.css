@@ -17,7 +17,7 @@
    ========================================= */
 .hero-section {
   background-color: var(--bg-principal, #ffffff);
-  padding: 64px 24px;
+  padding: 44px 24px;
 }
 
 .hero-conteudo {
@@ -26,11 +26,11 @@
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
-  gap: 48px;
+  gap: 36px;
 }
 
 .hero-texto h1 {
-  font-size: 66px;
+  font-size: 46px;
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -39,11 +39,11 @@
 }
 
 .hero-texto p {
-  font-size: 27px;
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 1.55;
   color: var(--texto-secundario, #5A626A);
-  margin-bottom: 32px;
-  max-width: 850px;
+  margin-bottom: 24px;
+  max-width: 720px;
 }
 
 .btn-vermelho {
@@ -52,9 +52,11 @@
   background-color: #B20000;
   color: #FFFFFF;
   font-family: 'Inter', sans-serif;
-  font-size: 28px;
+  font-size: 16px;
   font-weight: 700;
-  padding: 25px 32px;
+  padding: 13px 26px;
+  min-height: 48px;
+  box-shadow: 0 4px 10px rgba(178,0,0,0.2);
   border: none;
   border-radius: 10px;
   cursor: pointer;
@@ -65,11 +67,13 @@
   background-color: #8E0000;
 }
 
+.btn-vermelho:focus-visible { outline: 3px solid rgba(178,0,0,0.35); outline-offset: 2px; }
+
 
 .ilustracao-card {
   background-color: var(--bg-secundario, #F8F9FA);
   border-radius: 16px;
-  padding: 32px;
+  padding: 22px;
   box-shadow: var(--sombra-card, 0 4px 12px rgba(0, 0, 0, 0.06));
   display: flex;
   align-items: center;
@@ -81,12 +85,12 @@
    ========================================= */
 .secao-clara {
   background-color: var(--bg-secundario, #F8F9FA);
-  padding: 64px 24px;
+  padding: 44px 24px;
 }
 
 .secao-branca {
   background-color: var(--bg-principal, #FFFFFF);
-  padding: 64px 24px;
+  padding: 44px 24px;
 }
 
 .container-padrao {
@@ -95,42 +99,42 @@
 }
 
 .container-padrao h2 {
-  font-size: 35px;
+  font-size: 27px;
   font-weight: 800;
-  margin-bottom: 32px;
+  margin-bottom: 22px;
   color: var(--texto-principal, #212529);
 }
 
 .grid-3-colunas {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 18px;
 }
 
 .card-padrao {
   background-color: var(--bg-principal, #FFFFFF);
   border: 1px solid var(--borda-padrao, #DEE2E6);
   border-radius: 12px;
-  padding: 28px;
+  padding: 20px;
   box-shadow: var(--sombra-card, 0 4px 12px rgba(0, 0, 0, 0.06));
 }
 
 .numero-passo {
   display: block;
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 800;
   color: var(--cor-primaria, #B20000);
   margin-bottom: 12px;
 }
 
 .card-padrao h3 {
-  font-size: 23px;
+  font-size: 18px;
   font-weight: 700;
   margin-bottom: 10px;
 }
 
 .card-padrao p {
-  font-size: 19px;
+  font-size: 15.5px;
   line-height: 1.5;
   color: var(--texto-secundario, #5A626A);
 }
@@ -140,7 +144,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
 }
 
 .icone-curso {
@@ -148,7 +152,7 @@
 }
 
 .info-curso {
-  font-size: 20px;
+  font-size: 15px;
   color: var(--texto-secundario, #5A626A);
 }
 
@@ -185,30 +189,30 @@
 
 /* RESPONSIVIDADE MOBILE (27 dez 2026) */
 @media (max-width: 640px) {
-  .hero-section, .secao-clara, .secao-branca { padding: 36px 16px; }
+  .hero-section, .secao-clara, .secao-branca { padding: 28px 16px; }
   .hero-conteudo, .container-padrao { padding-left: 0; padding-right: 0; }
-  .hero-conteudo { gap: 28px; text-align: left; }
-  .hero-texto h1 { font-size: 36px; }
-  .hero-texto p { font-size: 18px; margin-bottom: 24px; }
-  .btn-vermelho { display: block; width: 100%; text-align: center; font-size: 18px; padding: 16px; }
-  .ilustracao-card { padding: 20px 12px; }
-  .container-padrao h2 { font-size: 26px; margin-bottom: 20px; }
-  .card-padrao { padding: 20px; }
-  .card-padrao h3 { font-size: 20px; }
-  .card-padrao p, .info-curso { font-size: 16px; }
+  .hero-conteudo { gap: 22px; text-align: left; }
+  .hero-texto h1 { font-size: 30px; }
+  .hero-texto p { font-size: 16px; margin-bottom: 20px; }
+  .btn-vermelho { display: block; width: 100%; text-align: center; font-size: 16px; padding: 13px 16px; min-height: 48px; }
+  .ilustracao-card { padding: 16px 12px; }
+  .container-padrao h2 { font-size: 22px; margin-bottom: 16px; }
+  .card-padrao { padding: 16px; }
+  .card-padrao h3 { font-size: 17px; }
+  .card-padrao p, .info-curso { font-size: 15px; }
 }
 
 /* DESKTOP: hero/cards nos tamanhos originais acima do mobile. */
 @media (min-width: 641px) {
-  .hero-section, .secao-clara, .secao-branca { padding: 64px 24px; }
+  .hero-section, .secao-clara, .secao-branca { padding: 44px 24px; }
   .hero-conteudo, .container-padrao { padding-left: 5%; padding-right: 5%; }
-  .hero-texto h1 { font-size: 66px; }
-  .hero-texto p { font-size: 27px; margin-bottom: 32px; }
-  .btn-vermelho { display: inline-block; width: auto; font-size: 28px; padding: 25px 32px; }
-  .ilustracao-card { padding: 32px; }
-  .container-padrao h2 { font-size: 35px; margin-bottom: 32px; }
-  .card-padrao { padding: 28px; }
-  .card-padrao h3 { font-size: 23px; }
-  .card-padrao p { font-size: 19px; }
-  .info-curso { font-size: 20px; }
+  .hero-texto h1 { font-size: 46px; }
+  .hero-texto p { font-size: 18px; margin-bottom: 24px; }
+  .btn-vermelho { display: inline-block; width: auto; font-size: 16px; padding: 13px 26px; }
+  .ilustracao-card { padding: 22px; }
+  .container-padrao h2 { font-size: 27px; margin-bottom: 22px; }
+  .card-padrao { padding: 20px; }
+  .card-padrao h3 { font-size: 18px; }
+  .card-padrao p { font-size: 15.5px; }
+  .info-curso { font-size: 15px; }
 }
