@@ -7,13 +7,16 @@ import '../paginas.css';
 import './Comparador.css';
 
 const criterios = [
+  { rotulo: 'Modalidade', valor: (curso) => curso.modalidade },
   { rotulo: 'Duração', valor: (curso) => curso.duracao },
   { rotulo: 'Período', valor: (curso) => curso.periodo },
-  { rotulo: 'Eixo Tecnológico', valor: (curso) => curso.eixo },
-  { rotulo: 'Foco Principal', valor: (curso) => curso.foco },
-  { rotulo: 'Principais Matérias', valor: (curso) => curso.materias },
+  {
+    rotulo: 'Vagas',
+    valor: (curso) => curso.vagas ?? 'Conforme edital do Vestibulinho',
+  },
+  { rotulo: 'Requisito', valor: (curso) => curso.requisito },
+  { rotulo: 'Foco do Curso', valor: (curso) => curso.foco },
   { rotulo: 'Demanda no Vestibulinho', valor: (curso) => curso.concorrencia },
-  { rotulo: 'Áreas de Atuação', valor: (curso) => curso.areas },
 ];
 
 function slugValido(slug, padrao) {
@@ -23,10 +26,10 @@ function slugValido(slug, padrao) {
 export function Comparador() {
   const [parametros] = useSearchParams();
   const [slugA, setSlugA] = useState(() =>
-    slugValido(parametros.get('a'), 'desenvolvimento-de-sistemas'),
+    slugValido(parametros.get('a'), 'desenvolvimento-de-sistemas-mtec-pi'),
   );
   const [slugB, setSlugB] = useState(() =>
-    slugValido(parametros.get('b'), 'administracao'),
+    slugValido(parametros.get('b'), 'desenvolvimento-de-sistemas-ams'),
   );
 
   const cursoA = buscarCurso(slugA);
@@ -38,8 +41,8 @@ export function Comparador() {
       <main className="pagina-conteudo">
         <h1>Compare os Cursos Lado a Lado</h1>
         <p className="pagina-subtitulo">
-          Escolha dois cursos e compare duração, matérias, concorrência e
-          áreas de atuação.
+          Escolha dois cursos da ETEC MAM e compare modalidade, duração,
+          período, vagas e foco. A concorrência exibida é ilustrativa.
         </p>
 
         <div className="comparador-seletores">

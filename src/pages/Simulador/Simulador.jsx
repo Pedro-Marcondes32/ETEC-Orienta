@@ -6,10 +6,10 @@ import { cursos } from '../../dados/cursos';
 import '../paginas.css';
 import './Simulador.css';
 
-// Exemplo do PDF: 35 acertos + bônus de escola pública (10%) = 38,5 pontos,
-// com Logística "Alta Chance", Administração "Na Média" e DS "Concorrido".
-// Os limites de cada curso (notaAlta/notaMedia em dados/cursos.js) são
-// ilustrativos e reproduzem esse exemplo.
+// Exemplo: 35 acertos + bônus de escola pública (10%) = 38,5 pontos.
+// Os limites de cada curso (notaAlta/notaMedia em dados/cursos.js) e a
+// concorrência são ilustrativos: não constam da base da ETEC MAM nem
+// representam notas de corte oficiais do Vestibulinho.
 function classificar(nota, curso) {
   if (nota >= curso.notaAlta) {
     return { rotulo: 'Alta Chance', classe: 'badge badge-sucesso' };
@@ -116,15 +116,17 @@ export function Simulador() {
                   pontos
                 </p>
                 <ul className="simulador-cursos">
-                  {cursos.map((curso) => {
+                  {cursos
+                    .filter((curso) => !curso.ofertaAlternada)
+                    .map((curso) => {
                     const situacao = classificar(resultado, curso);
                     return (
                       <li key={curso.slug}>
                         <span>{curso.nome}</span>
                         <span className={situacao.classe}>{situacao.rotulo}</span>
                       </li>
-                    );
-                  })}
+                      );
+                    })}
                 </ul>
               </>
             )}

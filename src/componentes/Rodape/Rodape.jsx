@@ -1,4 +1,5 @@
 import { GraduationCap } from 'lucide-react';
+import { instituicao } from '../../dados/cursos';
 import './Rodape.css';
 
 export function Rodape() {
@@ -9,7 +10,13 @@ export function Rodape() {
           <GraduationCap size={24} color="#FFFFFF" />
           <span>ETEC Orienta</span>
         </div>
-        <p>ETEC · Centro Paula Souza · Governo do Estado de São Paulo</p>
+        <p>
+          {instituicao.nome} · {instituicao.mantenedora}
+        </p>
+        <p>
+          Sede: {instituicao.enderecoSede} · {instituicao.telefones} ·{' '}
+          {instituicao.site}
+        </p>
         <p className="footer-aviso">
           Projeto acadêmico, sem vínculo oficial. Confirme as informações no
           edital do Vestibulinho.

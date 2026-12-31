@@ -14,34 +14,34 @@ import { Logo } from '../../componentes/Logo/logo';
 import '../paginas.css';
 import './DashboardAdmin.css';
 
-// Números e depoimentos do PDF de referência. Sem backend, aprovar/recusar
+// Números ilustrativos de demonstração (sem backend). Aprovar/recusar
 // mexe só no estado local desta tela.
 const recomendados = [
-  { rotulo: 'DS', valor: 420 },
-  { rotulo: 'ADM', valor: 310 },
-  { rotulo: 'Logística', valor: 220 },
-  { rotulo: 'Química', valor: 160 },
+  { rotulo: 'DS M-Tec-PI', valor: 420 },
+  { rotulo: 'DS AMS', valor: 310 },
+  { rotulo: 'Mecatrônica', valor: 220 },
+  { rotulo: 'Enfermagem', valor: 160 },
   { rotulo: 'Outros', valor: 130 },
 ];
 
 const eixos = [
-  { rotulo: 'Informação e Comunicação', percentual: 45 },
-  { rotulo: 'Gestão e Negócios', percentual: 35 },
-  { rotulo: 'Produção Industrial', percentual: 20 },
+  { rotulo: 'Ensino Médio e Integrados', percentual: 55 },
+  { rotulo: 'Técnicos Noturnos', percentual: 35 },
+  { rotulo: 'Ofertas Alternadas', percentual: 10 },
 ];
 
 const depoimentosIniciais = [
   {
     id: 1,
     autor: '[Aluno 1]',
-    curso: 'Química',
-    texto: 'As aulas de laboratório são ótimas.',
+    curso: 'Enfermagem',
+    texto: 'Os estágios supervisionados fazem toda a diferença. (exemplo fictício)',
   },
   {
     id: 2,
     autor: '[Aluna 2]',
     curso: 'Administração',
-    texto: 'Consegui estágio no 2º módulo.',
+    texto: 'Consegui estágio no 2º módulo. (exemplo fictício)',
   },
 ];
 
@@ -113,7 +113,7 @@ export function DashboardAdmin() {
           <article className="card">
             <p className="admin-stat-rotulo">Curso Top #1</p>
             <p className="admin-stat-valor admin-stat-texto">
-              Desenv. de Sistemas
+              DS (M-Tec-PI)
             </p>
           </article>
           <article className="card">
@@ -142,7 +142,7 @@ export function DashboardAdmin() {
           </section>
 
           <section className="card">
-            <h2>Interesse por Eixo Tecnológico</h2>
+            <h2>Interesse por Modalidade</h2>
             <ul className="admin-eixos">
               {eixos.map((eixo) => (
                 <li key={eixo.rotulo}>

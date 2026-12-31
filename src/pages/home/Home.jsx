@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Code, Briefcase, FlaskConical } from 'lucide-react';
+import { Code, Bot, HeartPulse } from 'lucide-react';
+import { instituicao } from '../../dados/cursos';
 import { Navbar } from '../../componentes/Navbar/Navbar';
 import { Rodape } from '../../componentes/Rodape/Rodape';
 import { BotaoBranco } from '../../componentes/Botoes/Branco/BotaoBranco';
@@ -15,10 +16,11 @@ export function Home() {
       <section className="hero-section">
         <div className="hero-conteudo">
           <div className="hero-texto">
-            <h1>Descubra qual curso técnico da ETEC combina com você</h1>
+            <h1>Descubra qual curso da ETEC MAM combina com você</h1>
             <p>
-              Responda a um teste rápido, compare grades e simule sua nota
-              antes de se inscrever no Vestibulinho.
+              Cursos da ETEC Monsenhor Antônio Magliano, em Garça/SP.
+              Responda a um teste rápido, compare os cursos e simule sua
+              nota antes de se inscrever no Vestibulinho.
             </p>
             <div className="hero-acao">
                 <Link to="/quiz" className="btn-vermelho">Fazer Teste Vocacional Agora</Link>
@@ -58,8 +60,8 @@ export function Home() {
 
             <div className="card-padrao">
               <span className="numero-passo">2</span>
-              <h3>Compare as Grades</h3>
-              <p>Veja matérias, períodos e áreas de atuação lado a lado.</p>
+              <h3>Compare os Cursos</h3>
+              <p>Veja modalidade, período, duração e foco lado a lado.</p>
             </div>
 
             <div className="card-padrao">
@@ -80,30 +82,67 @@ export function Home() {
             <div className="card-padrao card-curso">
               <div>
                 <Code size={28} color="#B20000" className="icone-curso" />
-                <h3>Desenvolvimento de Sistemas</h3>
-                <p className="info-curso">3 semestres · Tarde ou Noite</p>
+                <h3>Desenvolvimento de Sistemas (M-Tec-PI)</h3>
+                <p className="info-curso">3 anos · Integral · 40 vagas</p>
               </div>
-              <BotaoBranco to="/cursos/desenvolvimento-de-sistemas">Ver detalhes</BotaoBranco>
+              <BotaoBranco to="/cursos/desenvolvimento-de-sistemas-mtec-pi">Ver detalhes</BotaoBranco>
             </div>
 
             <div className="card-padrao card-curso">
               <div>
-                <Briefcase size={28} color="#B20000" className="icone-curso" />
-                <h3>Administração</h3>
-                <p className="info-curso">3 semestres · Manhã ou Noite</p>
+                <Bot size={28} color="#B20000" className="icone-curso" />
+                <h3>Mecatrônica (AMS)</h3>
+                <p className="info-curso">3 anos · Manhã · 40 vagas</p>
               </div>
-              <BotaoBranco to="/cursos/administracao">Ver detalhes</BotaoBranco>
+              <BotaoBranco to="/cursos/mecatronica-ams">Ver detalhes</BotaoBranco>
             </div>
 
             <div className="card-padrao card-curso">
               <div>
-                <FlaskConical size={28} color="#B20000" className="icone-curso" />
-                <h3>Química</h3>
-                <p className="info-curso">3 semestres · Noite</p>
+                <HeartPulse size={28} color="#B20000" className="icone-curso" />
+                <h3>Enfermagem</h3>
+                <p className="info-curso">4 semestres · Noite · 40 vagas</p>
               </div>
-              <BotaoBranco to="/cursos/quimica">Ver detalhes</BotaoBranco>
+              <BotaoBranco to="/cursos/enfermagem">Ver detalhes</BotaoBranco>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 5. A ETEC MAM E AS MODALIDADES */}
+      <section className="secao-clara">
+        <div className="container-padrao">
+          <h2>Conheça a ETEC MAM</h2>
+          <div className="grid-3-colunas">
+            <div className="card-padrao">
+              <h3>M-Tec</h3>
+              <p>
+                Ensino Médio junto com o curso técnico, na mesma escola, em
+                3 anos. Pode ser integral (M-Tec-PI) ou noturno (M-Tec-N).
+              </p>
+            </div>
+            <div className="card-padrao">
+              <h3>AMS</h3>
+              <p>
+                Ensino Médio + técnico na ETEC e, ao concluir, ingresso
+                direto no ensino superior da Fatec Garça, sem vestibular:
+                5 anos no total até o tecnólogo.
+              </p>
+            </div>
+            <div className="card-padrao">
+              <h3>Técnicos Noturnos</h3>
+              <p>
+                Formação profissional à noite para quem concluiu o Ensino
+                Médio ou está a partir da 2ª série. Ingresso pelo
+                Vestibulinho, processo seletivo semestral.
+              </p>
+            </div>
+          </div>
+          <p className="info-curso" style={{ marginTop: '24px' }}>
+            {instituicao.nome} · {instituicao.mantenedora}. Sede:{' '}
+            {instituicao.enderecoSede}. Telefones: {instituicao.telefones}.
+            Site oficial: {instituicao.site}.
+          </p>
         </div>
       </section>
 

@@ -1,5 +1,19 @@
 import { useState } from 'react';
-import { Briefcase, Code, FlaskConical, Search, Truck } from 'lucide-react';
+import {
+  BookOpenText,
+  Bot,
+  Briefcase,
+  CircuitBoard,
+  Code,
+  Cog,
+  HardHat,
+  HeartPulse,
+  Megaphone,
+  MonitorCog,
+  Search,
+  ShieldAlert,
+  Siren,
+} from 'lucide-react';
 import { Navbar } from '../../componentes/Navbar/Navbar';
 import { Rodape } from '../../componentes/Rodape/Rodape';
 import { BotaoBranco } from '../../componentes/Botoes/Branco/BotaoBranco';
@@ -8,33 +22,45 @@ import '../paginas.css';
 import './Cursos.css';
 
 const icones = {
-  'desenvolvimento-de-sistemas': Code,
+  'ensino-medio-linguagens': BookOpenText,
+  'desenvolvimento-de-sistemas-mtec-pi': Code,
+  'desenvolvimento-de-sistemas-ams': Code,
+  'eletronica-mtec-n': CircuitBoard,
+  'mecatronica-ams': Bot,
   administracao: Briefcase,
-  quimica: FlaskConical,
-  logistica: Truck,
+  'defesa-civil': Siren,
+  enfermagem: HeartPulse,
+  informatica: MonitorCog,
+  mecanica: Cog,
+  'seguranca-do-trabalho': HardHat,
+  'eletronica-modular': CircuitBoard,
+  marketing: Megaphone,
+  'higiene-ocupacional': ShieldAlert,
 };
 
 export function Cursos() {
   const [busca, setBusca] = useState('');
-  const [eixo, setEixo] = useState('todos');
+  const [grupo, setGrupo] = useState('todos');
 
-  const eixos = ['todos', ...new Set(cursos.map((curso) => curso.eixo))];
+  const grupos = ['todos', ...new Set(cursos.map((curso) => curso.grupo))];
   const filtrados = cursos.filter((curso) => {
-    const combinaBusca = curso.nome
-      .toLowerCase()
-      .includes(busca.trim().toLowerCase());
-    const combinaEixo = eixo === 'todos' || curso.eixo === eixo;
-    return combinaBusca && combinaEixo;
+    const termo = busca.trim().toLowerCase();
+    const combinaBusca =
+      curso.nome.toLowerCase().includes(termo) ||
+      curso.nomeCompleto.toLowerCase().includes(termo);
+    const combinaGrupo = grupo === 'todos' || curso.grupo === grupo;
+    return combinaBusca && combinaGrupo;
   });
 
   return (
     <div className="pagina">
       <Navbar />
       <main className="pagina-conteudo">
-        <h1>Cursos Técnicos</h1>
+        <h1>Cursos da ETEC MAM</h1>
         <p className="pagina-subtitulo">
-          Conheça os cursos, veja a grade curricular de cada um e descubra
-          qual combina com você.
+          Ensino Médio, integrados (M-Tec e AMS) e técnicos noturnos da
+          ETEC Monsenhor Antônio Magliano, em Garça/SP. Ingresso pelo
+          Vestibulinho.
         </p>
 
         <div className="cursos-filtros">
@@ -45,21 +71,21 @@ export function Cursos() {
             <input
               id="busca-curso"
               type="search"
-              placeholder="Ex.: Administração"
+              placeholder="Ex.: Enfermagem"
               value={busca}
               onChange={(evento) => setBusca(evento.target.value)}
             />
           </div>
           <div className="campo">
-            <label htmlFor="eixo-curso">Eixo tecnológico</label>
+            <label htmlFor="grupo-curso">Modalidade</label>
             <select
-              id="eixo-curso"
-              value={eixo}
-              onChange={(evento) => setEixo(evento.target.value)}
+              id="grupo-curso"
+              value={grupo}
+              onChange={(evento) => setGrupo(evento.target.value)}
             >
-              {eixos.map((item) => (
+              {grupos.map((item) => (
                 <option key={item} value={item}>
-                  {item === 'todos' ? 'Todos os eixos' : item}
+                  {item === 'todos' ? 'Todas as modalidades' : item}
                 </option>
               ))}
             </select>
@@ -81,8 +107,13 @@ export function Cursos() {
                     <h2>{curso.nome}</h2>
                     <p className="info-curso">
                       {curso.duracao} · {curso.periodo}
+                      {curso.vagas ? ` · ${curso.vagas} vagas` : ''}
                     </p>
-                    <p className="curso-eixo">{curso.eixo}</p>
+                    <p className="curso-eixo">
+                      {curso.ofertaAlternada
+                        ? 'Oferta alternada · conforme edital do Vestibulinho'
+                        : curso.modalidade}
+                    </p>
                     <p className="curso-descricao">{curso.descricao}</p>
                   </div>
                   <BotaoBranco to={`/cursos/${curso.slug}`}>

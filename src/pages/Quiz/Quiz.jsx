@@ -40,7 +40,10 @@ export function Quiz() {
   }
 
   if (terminou) {
-    const resultado = calcularResultado(respostas, cursos);
+    const resultado = calcularResultado(
+      respostas,
+      cursos.filter((curso) => !curso.ofertaAlternada),
+    );
     const [primeiro, ...outros] = resultado;
 
     return (
@@ -55,7 +58,7 @@ export function Quiz() {
             <p className="pagina-subtitulo">{primeiro.curso.descricao}</p>
             <div className="quiz-resultado-acoes">
               <BotaoVermelho to={`/cursos/${primeiro.curso.slug}`}>
-                Ver Grade Curricular
+                Ver Detalhes do Curso
               </BotaoVermelho>
               <BotaoBranco to={`/comparador?a=${primeiro.curso.slug}`}>
                 Comparar Curso
