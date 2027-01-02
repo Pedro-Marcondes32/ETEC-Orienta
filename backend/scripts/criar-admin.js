@@ -1,5 +1,6 @@
 const readline = require('node:readline');
 const bcrypt = require('bcryptjs');
+const env = require('../src/config/env');
 const { pool } = require('../src/config/db');
 
 // Cria (ou atualiza a senha de) um administrador.
@@ -48,6 +49,9 @@ function perguntarSenha(pergunta) {
 }
 
 async function main() {
+  // Mostra em qual banco o admin vai ser criado (sem mostrar senha),
+  // para não criar no banco errado ao apontar para a hospedagem.
+  console.log(`Banco alvo: ${env.banco.database} em ${env.banco.host}:${env.banco.port}`);
   // Também aceita variáveis de ambiente, útil para testes automatizados:
   // ADMIN_NOME, ADMIN_EMAIL e ADMIN_SENHA.
   let nome = process.env.ADMIN_NOME;

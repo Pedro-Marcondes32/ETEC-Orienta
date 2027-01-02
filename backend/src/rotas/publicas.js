@@ -1,4 +1,5 @@
 const express = require('express');
+const env = require('../config/env');
 const { pool, testarConexao } = require('../config/db');
 const { ErroHttp, naoEncontrado, rota } = require('../util/erros');
 const { texto, inteiro } = require('../util/validacao');
@@ -17,7 +18,9 @@ router.get(
       res.status(503).json({
         status: 'erro',
         banco: 'sem conexão',
-        erro: 'Não foi possível conectar ao MySQL. Confira se o MySQL do XAMPP está ligado e se o arquivo .env está correto.',
+        erro: env.producao
+          ? 'Não foi possível conectar ao MySQL. Confira as variáveis do banco na hospedagem.'
+          : 'Não foi possível conectar ao MySQL. Confira se o MySQL do XAMPP está ligado e se o arquivo .env está correto.',
       });
     }
   }),

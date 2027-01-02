@@ -63,3 +63,9 @@ banco e reflete nas telas públicas. Testes do quiz e depoimentos
 enviados pelo site também entram no banco.
 
 Mais detalhes das rotas da API no `backend/README.md`.
+
+## Publicar na internet (deploy)
+
+Front na **Vercel**, backend + banco MySQL numa hospedagem
+(Railway/Render). O passo a passo completo, na ordem certa e com os
+cuidados de senha, está no [`DEPLOY.md`](DEPLOY.md).

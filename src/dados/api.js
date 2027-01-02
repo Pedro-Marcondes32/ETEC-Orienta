@@ -7,9 +7,11 @@ const BASE = (import.meta.env.VITE_API_URL || 'http://localhost:3333').replace(/
 const CHAVE_TOKEN = 'etec-orienta-admin-token';
 const CHAVE_ADMIN = 'etec-orienta-admin';
 
-export const MENSAGEM_API_FORA =
-  'Não consegui falar com o servidor (API). Confira se o MySQL do XAMPP está ligado ' +
-  'e se o backend está rodando: abra um terminal na pasta backend e rode npm run dev.';
+export const MENSAGEM_API_FORA = BASE.includes('localhost') || BASE.includes('127.0.0.1')
+  ? 'Não consegui falar com o servidor (API). Confira se o MySQL do XAMPP está ligado ' +
+    'e se o backend está rodando: abra um terminal na pasta backend e rode npm run dev.'
+  : 'Não consegui falar com o servidor (API). Ele pode estar acordando na hospedagem ' +
+    'gratuita — espere alguns segundos e tente de novo.';
 
 export function lerToken() {
   try {
