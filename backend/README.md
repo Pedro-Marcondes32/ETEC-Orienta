@@ -1,8 +1,9 @@
 # Backend do ETEC-Orienta
 
 API em **Node.js + Express** ligada ao banco **MySQL/MariaDB** do XAMPP.
-Nesta etapa o front React **ainda não usa a API** (continua no `localStorage`);
-este backend é o esqueleto para conferência e para a próxima etapa ligar os dois.
+O front React já usa esta API: cursos, perguntas, depoimentos, testes
+e o painel admin leem e salvam no banco através dela. O passo a passo
+completo (banco + backend + front) está no `README.md` da raiz.
 
 ## Como rodar no seu PC (XAMPP)
 

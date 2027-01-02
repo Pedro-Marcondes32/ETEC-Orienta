@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useDados } from '../../dados/contexto';
-import { novoId } from '../../dados/util';
 
 const LETRAS = 'ABCDEFGH';
 
@@ -18,7 +17,7 @@ export function EditarPergunta() {
   const { id } = useParams();
   const { cursos, perguntas, salvarPergunta } = useDados();
   const navigate = useNavigate();
-  const existente = id ? perguntas.find((p) => p.id === id) : null;
+  const existente = id ? perguntas.find((p) => String(p.id) === id) : null;
 
   const [texto, setTexto] = useState(existente?.texto ?? '');
   const [ordem, setOrdem] = useState(existente?.ordem ?? perguntas.length + 1);
@@ -50,7 +49,7 @@ export function EditarPergunta() {
     );
   }
 
-  function salvar(evento) {
+  async function salvar(evento) {
     evento.preventDefault();
     const validas = alternativas.filter((alt) => alt.texto.trim());
     if (!texto.trim()) {
@@ -62,7 +61,7 @@ export function EditarPergunta() {
       return;
     }
     const pergunta = {
-      id: existente?.id ?? novoId('pergunta'),
+      id: existente?.id ?? null,
       texto: texto.trim(),
       ordem: Math.max(1, Number(ordem) || perguntas.length + 1),
       status,
@@ -75,13 +74,13 @@ export function EditarPergunta() {
         return { texto: alt.texto.trim(), pontos };
       }),
     };
-    // Reposiciona na ordem pedida, renumerando as demais.
-    const outras = perguntas
-      .filter((p) => p.id !== pergunta.id)
-      .sort((a, b) => a.ordem - b.ordem);
-    outras.splice(Math.min(pergunta.ordem - 1, outras.length), 0, pergunta);
-    outras.forEach((p, indice) => salvarPergunta({ ...p, ordem: indice + 1 }));
-    navigate('/admin/perguntas');
+    try {
+      // Salva na API; a camada de dados reposiciona na ordem pedida.
+      await salvarPergunta(pergunta);
+      navigate('/admin/perguntas');
+    } catch (erroSalvar) {
+      setErro(erroSalvar.message);
+    }
   }
 
   return (

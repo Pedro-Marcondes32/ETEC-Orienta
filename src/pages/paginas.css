@@ -202,3 +202,48 @@
   .pagina-subtitulo { font-size: 16px; margin-bottom: 24px; }
   .card { padding: 20px; }
 }
+
+/* Tela de carregando / API fora do ar */
+.estado-api {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  font-family: var(--fonte-principal, 'Inter', sans-serif);
+  color: var(--texto-principal, #212529);
+  background-color: var(--bg-secundario, #f8f9fa);
+}
+
+.estado-api-card {
+  max-width: 560px;
+  width: 100%;
+  text-align: left;
+}
+
+.estado-api-card h1 {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.estado-api-card p {
+  font-size: 15.5px;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+.estado-api-card code {
+  background-color: var(--bg-secundario, #f8f9fa);
+  border: 1px solid var(--borda-padrao, #dee2e6);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 14px;
+}
+
+.estado-api-botao {
+  margin-top: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}

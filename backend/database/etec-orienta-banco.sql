@@ -12,6 +12,10 @@
 -- UPDATE (rodar de novo restaura os valores iniciais do seed).
 -- ============================================================
 
+-- Garante que os acentos do script sejam lidos em UTF-8,
+-- mesmo se o cliente estiver configurado em outro charset.
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS etec_orienta
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;

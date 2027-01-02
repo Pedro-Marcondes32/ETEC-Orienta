@@ -59,7 +59,7 @@ export function PerguntasQuiz() {
                         type="button"
                         aria-label={`Mover pergunta ${pergunta.ordem} para cima`}
                         disabled={pergunta.ordem === 1}
-                        onClick={() => moverPergunta(pergunta.id, -1)}
+                        onClick={async () => { try { await moverPergunta(pergunta.id, -1); } catch (erro) { setFeedback(erro.message); } }}
                       >
                         ↑
                       </button>
@@ -68,7 +68,7 @@ export function PerguntasQuiz() {
                         type="button"
                         aria-label={`Mover pergunta ${pergunta.ordem} para baixo`}
                         disabled={pergunta.ordem === ordenadas.length}
-                        onClick={() => moverPergunta(pergunta.id, 1)}
+                        onClick={async () => { try { await moverPergunta(pergunta.id, 1); } catch (erro) { setFeedback(erro.message); } }}
                       >
                         ↓
                       </button>
@@ -117,9 +117,13 @@ export function PerguntasQuiz() {
               <button
                 type="button"
                 className="admin-btn-perigo"
-                onClick={() => {
-                  excluirPergunta(excluindo.id);
-                  setFeedback('Pergunta excluída do quiz.');
+                onClick={async () => {
+                  try {
+                    await excluirPergunta(excluindo.id);
+                    setFeedback('Pergunta excluída do quiz.');
+                  } catch (erro) {
+                    setFeedback(erro.message);
+                  }
                   setExcluindo(null);
                 }}
               >

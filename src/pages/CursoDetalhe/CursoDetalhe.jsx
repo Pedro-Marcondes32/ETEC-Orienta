@@ -4,7 +4,6 @@ import { Navbar } from '../../componentes/Navbar/Navbar';
 import { Rodape } from '../../componentes/Rodape/Rodape';
 import { BotaoVermelho } from '../../componentes/Botoes/Vermelho/BotaoVermelho';
 import { useDados } from '../../dados/contexto';
-import { novoId } from '../../dados/util';
 import '../paginas.css';
 import './CursoDetalhe.css';
 
@@ -24,27 +23,29 @@ export function CursoDetalhe() {
   const [abaAtiva, setAbaAtiva] = useState('visao-geral');
   const [mostrarForm, setMostrarForm] = useState(false);
   const [depoimentoEnviado, setDepoimentoEnviado] = useState(false);
+  const [erroDepoimento, setErroDepoimento] = useState('');
 
   if (!curso) {
     return <Navigate to="/cursos" replace />;
   }
 
-  function enviarDepoimento(evento) {
+  async function enviarDepoimento(evento) {
     evento.preventDefault();
     const dados = new FormData(evento.currentTarget);
     const nome = String(dados.get('nome') ?? '').trim();
     const turma = String(dados.get('turma') ?? '').trim();
-    salvarDepoimento({
-      id: novoId('depoimento'),
-      autor: turma ? `${nome}, ${turma}` : nome,
-      cursoSlug: curso.slug,
-      texto: String(dados.get('texto') ?? '').trim(),
-      status: 'pendente',
-      enviadoEm: new Date().toISOString().slice(0, 10),
-      motivoRecusa: '',
-    });
-    setDepoimentoEnviado(true);
-    setMostrarForm(false);
+    setErroDepoimento('');
+    try {
+      await salvarDepoimento({
+        autor: turma ? `${nome}, ${turma}` : nome,
+        cursoSlug: curso.slug,
+        texto: String(dados.get('texto') ?? '').trim(),
+      });
+      setDepoimentoEnviado(true);
+      setMostrarForm(false);
+    } catch (erro) {
+      setErroDepoimento(erro.message);
+    }
   }
 
   return (
@@ -192,6 +193,7 @@ export function CursoDetalhe() {
               </div>
             )}
 
+            {erroDepoimento && <p className="erro-form">{erroDepoimento}</p>}
             {depoimentoEnviado && (
               <p className="sucesso-form curso-feedback">
                 Depoimento enviado! Ele passa pela moderação da coordenação

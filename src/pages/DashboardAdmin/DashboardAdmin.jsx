@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom';
 import { BarChart3 } from 'lucide-react';
 import { useDados } from '../../dados/contexto';
 
-// Dashboard derivado dos dados do estado compartilhado (testes
-// registrados no site + exemplos iniciais, depoimentos pendentes).
+// Dashboard derivado dos dados da API (testes registrados no banco
+// + exemplos iniciais, depoimentos pendentes).
 export function DashboardAdmin() {
   const { cursos, testes, depoimentosPendentes } = useDados();
   const nomeCurso = (slug) => cursos.find((c) => c.slug === slug)?.nome ?? slug;
@@ -110,8 +110,8 @@ export function DashboardAdmin() {
           </div>
         )}
         <p className="aviso">
-          Dados salvos neste navegador (localStorage), sem backend por
-          enquanto. Inclui exemplos iniciais ilustrativos.
+          Dados vindos do banco de dados, via API do backend. Inclui os
+          testes e depoimentos de exemplo cadastrados no banco.
         </p>
       </section>
     </>

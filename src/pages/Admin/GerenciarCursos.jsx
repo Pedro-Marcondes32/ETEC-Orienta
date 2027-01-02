@@ -18,9 +18,13 @@ export function GerenciarCursos() {
     return combinaBusca && combinaStatus;
   });
 
-  function confirmarExclusao() {
-    excluirCurso(excluindo.slug);
-    setFeedback(`Curso “${excluindo.nome}” excluído do portal, do quiz e do comparador.`);
+  async function confirmarExclusao() {
+    try {
+      await excluirCurso(excluindo.slug);
+      setFeedback(`Curso “${excluindo.nome}” excluído do portal, do quiz e do comparador.`);
+    } catch (erro) {
+      setFeedback(erro.message);
+    }
     setExcluindo(null);
   }
 

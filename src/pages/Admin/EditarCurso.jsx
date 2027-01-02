@@ -55,7 +55,7 @@ export function EditarCurso() {
     }));
   }
 
-  function salvar(evento) {
+  async function salvar(evento) {
     evento.preventDefault();
     if (!form.nome.trim()) {
       setErro('Informe o nome do curso.');
@@ -76,8 +76,12 @@ export function EditarCurso() {
           : `${String(candidatos).replace('.', ',')} candidatos/vaga (ilustrativo)`,
       grade: form.grade.filter((m) => m.materia.trim()),
     };
-    salvarCurso(curso);
-    navigate('/admin/cursos');
+    try {
+      await salvarCurso(curso);
+      navigate('/admin/cursos');
+    } catch (erroSalvar) {
+      setErro(erroSalvar.message);
+    }
   }
 
   return (

@@ -24,13 +24,17 @@ export function ModerarDepoimentos() {
   const contagem = (status) => depoimentos.filter((d) => d.status === status).length;
   const lista = depoimentos.filter((d) => d.status === aba);
 
-  function moderar(depoimento, status) {
-    salvarDepoimento({ ...depoimento, status });
-    setFeedback(
-      status === 'aprovado'
-        ? `Depoimento de ${depoimento.autor} aprovado e publicado na página do curso.`
-        : `Depoimento de ${depoimento.autor} recusado.`,
-    );
+  async function moderar(depoimento, status) {
+    try {
+      await salvarDepoimento({ ...depoimento, status });
+      setFeedback(
+        status === 'aprovado'
+          ? `Depoimento de ${depoimento.autor} aprovado e publicado na página do curso.`
+          : `Depoimento de ${depoimento.autor} recusado.`,
+      );
+    } catch (erro) {
+      setFeedback(erro.message);
+    }
   }
 
   return (

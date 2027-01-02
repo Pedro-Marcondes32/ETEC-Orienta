@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Navigate, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   BookOpen,
   ClipboardList,
@@ -17,10 +17,13 @@ import '../DashboardAdmin/DashboardAdmin.css';
 import './Admin.css';
 
 export function AdminLayout() {
-  const { depoimentosPendentes } = useDados();
+  const { depoimentosPendentes, administrador, sair } = useDados();
   const [menuAberto, setMenuAberto] = useState(false);
   const [confirmandoSaida, setConfirmandoSaida] = useState(false);
   const navigate = useNavigate();
+
+  // Painel só com login de administrador (token válido na API).
+  if (!administrador) return <Navigate to="/login" replace />;
 
   const itens = [
     { para: '/admin', rotulo: 'Dashboard', Icone: LayoutDashboard, fim: true },
@@ -98,7 +101,7 @@ export function AdminLayout() {
               <button
                 type="button"
                 className="admin-btn-perigo"
-                onClick={() => navigate('/login')}
+                onClick={() => { sair(); navigate('/login'); }}
               >
                 Sair
               </button>

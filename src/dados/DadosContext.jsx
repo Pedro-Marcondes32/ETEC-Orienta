@@ -1,257 +1,326 @@
-// Estado compartilhado do ETEC-Orienta (front-end, sem backend ainda).
-// Cursos, perguntas do quiz, depoimentos e testes realizados vivem aqui
-// e persistem no localStorage do navegador, para o painel admin e as
-// telas públicas enxergarem os mesmos dados. Quando o backend/banco
-// chegar, esta camada vira chamadas de API mantendo a mesma interface.
-import { useEffect, useMemo, useState } from 'react';
+// Estado compartilhado do ETEC-Orienta, agora ligado à API.
+//
+// O banco MySQL (via backend Node + Express) é a fonte da verdade:
+// cursos, perguntas, depoimentos e testes vêm da API e toda alteração
+// do painel é salva nela. Não há mais dados de exemplo no navegador
+// nem fallback inventado: se a API estiver fora do ar, a tela de erro
+// explica como ligar o backend e o MySQL do XAMPP.
+//
+// A interface para as telas continua a mesma de antes (cursos,
+// cursosPublicos, perguntas, salvarCurso etc.), só que as ações de
+// salvar/excluir agora são assíncronas (retornam Promise).
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DadosContext } from './contexto';
-import { cursos as cursosSeed } from './cursos';
-import { perguntas as perguntasSeed } from './quiz';
+import {
+  guardarSessao,
+  lerAdministrador,
+  lerToken,
+  limparSessao,
+  requisitar,
+} from './api';
 
-const CHAVE = 'etec-orienta-dados-v1';
-
-const EIXOS = {
-  'ensino-medio-linguagens': 'Linguagens e suas Tecnologias',
-  'desenvolvimento-de-sistemas-mtec-pi': 'Informação e Comunicação',
-  'desenvolvimento-de-sistemas-ams': 'Informação e Comunicação',
-  'eletronica-mtec-n': 'Controle e Processos Industriais',
-  'mecatronica-ams': 'Controle e Processos Industriais',
-  administracao: 'Gestão e Negócios',
-  'defesa-civil': 'Ambiente e Saúde',
-  enfermagem: 'Ambiente e Saúde',
-  informatica: 'Informação e Comunicação',
-  mecanica: 'Controle e Processos Industriais',
-  'seguranca-do-trabalho': 'Ambiente e Saúde',
-  'eletronica-modular': 'Controle e Processos Industriais',
-  marketing: 'Gestão e Negócios',
-  'higiene-ocupacional': 'Ambiente e Saúde',
-};
-
-function semestresDe(curso) {
-  if (curso.duracao.startsWith('4 semestres')) return 4;
-  if (curso.duracao.startsWith('3 semestres')) return 3;
-  if (curso.duracao.startsWith('3 anos')) return 6;
-  return '';
-}
-
-function candidatosDe(curso) {
-  const numero = parseFloat(curso.concorrencia.replace(',', '.'));
-  return Number.isNaN(numero) ? '' : numero;
-}
-
-function cursosIniciais() {
-  return cursosSeed.map((curso) => ({
-    ...curso,
-    eixo: EIXOS[curso.slug] ?? '',
-    status: 'publicado',
-    duracaoSemestres: semestresDe(curso),
-    candidatosVaga: candidatosDe(curso),
-    grade: [],
-  }));
-}
-
-function perguntasIniciais() {
-  return perguntasSeed.map((pergunta, indice) => ({
-    id: `pergunta-${indice + 1}`,
-    texto: pergunta.texto,
-    ordem: indice + 1,
-    status: 'ativa',
-    opcoes: pergunta.opcoes.map((opcao) => ({ ...opcao, pontos: { ...opcao.pontos } })),
-  }));
-}
-
-function depoimentosIniciais() {
-  const aprovados = cursosSeed.flatMap((curso) =>
-    (curso.depoimentos ?? []).map((depoimento, indice) => ({
-      id: `dep-aprovado-${curso.slug}-${indice}`,
-      autor: depoimento.autor,
-      cursoSlug: curso.slug,
-      texto: depoimento.texto,
-      status: 'aprovado',
-      enviadoEm: '2026-12-20',
-      motivoRecusa: '',
-    })),
-  );
-  return [
-    {
-      id: 'dep-pendente-1',
-      autor: '[Aluno 1]',
-      cursoSlug: 'enfermagem',
-      texto: 'Os estágios supervisionados fazem toda a diferença. (exemplo fictício)',
-      status: 'pendente',
-      enviadoEm: '2026-12-29',
-      motivoRecusa: '',
-    },
-    {
-      id: 'dep-pendente-2',
-      autor: '[Aluna 2]',
-      cursoSlug: 'administracao',
-      texto: 'Consegui estágio no 2º módulo. (exemplo fictício)',
-      status: 'pendente',
-      enviadoEm: '2026-12-30',
-      motivoRecusa: '',
-    },
-    ...aprovados,
-  ];
-}
-
-// Testes de exemplo coerentes com os cursos reais (o PDF citava
-// Química/Logística, que não existem na ETEC MAM). Testes feitos no
-// site entram nesta mesma lista, com as respostas de verdade.
-function testesIniciais(perguntas) {
-  const exemplos = [
-    ['2026-12-30', 'desenvolvimento-de-sistemas-mtec-pi', 88],
-    ['2026-12-30', 'administracao', 81],
-    ['2026-12-29', 'mecatronica-ams', 76],
-    ['2026-12-29', 'enfermagem', 84],
-    ['2026-12-28', 'desenvolvimento-de-sistemas-ams', 92],
-    ['2026-12-28', 'informatica', 79],
-    ['2026-12-27', 'ensino-medio-linguagens', 83],
-    ['2026-12-22', 'defesa-civil', 77],
-    ['2026-12-22', 'mecanica', 74],
-    ['2026-12-21', 'seguranca-do-trabalho', 80],
-    ['2026-12-20', 'eletronica-mtec-n', 78],
-    ['2026-12-19', 'desenvolvimento-de-sistemas-mtec-pi', 90],
-  ];
-  return exemplos.map(([data, slug, compatibilidade], indice) => ({
-    id: `teste-exemplo-${indice + 1}`,
-    data,
-    cursoSlug: slug,
-    compatibilidade,
-    exemplo: true,
-    respostas: perguntas.map((pergunta, i) => {
-      // Alternativa que mais pontua para o curso recomendado (ou a 1ª).
-      let melhor = 0;
-      let maior = -1;
-      pergunta.opcoes.forEach((opcao, j) => {
-        const valor = opcao.pontos[slug] ?? 0;
-        if (valor > maior) {
-          maior = valor;
-          melhor = j;
-        }
-      });
-      void i;
-      return {
-        pergunta: pergunta.texto,
-        alternativa: pergunta.opcoes[melhor]?.texto ?? '',
-      };
-    }),
-  }));
-}
-
-function estadoInicial() {
-  const perguntas = perguntasIniciais();
+function normalizarCurso(curso) {
   return {
-    cursos: cursosIniciais(),
-    perguntas,
-    depoimentos: depoimentosIniciais(),
-    testes: testesIniciais(perguntas),
+    ...curso,
+    grade: (curso.grade ?? []).map((item) => ({
+      ...item,
+      // As telas usam "carga"; a API usa "cargaHoraria".
+      carga: item.cargaHoraria ?? item.carga ?? '',
+    })),
+    depoimentos: curso.depoimentos ?? [],
   };
 }
 
-function carregar() {
-  try {
-    const bruto = localStorage.getItem(CHAVE);
-    if (bruto) {
-      const dados = JSON.parse(bruto);
-      if (dados.cursos && dados.perguntas && dados.depoimentos && dados.testes) {
-        return dados;
-      }
-    }
-  } catch {
-    // localStorage indisponível ou corrompido: volta para os dados iniciais.
-  }
-  return estadoInicial();
-}
+const vazioParaNulo = (valor) => (valor === '' || valor === undefined ? null : valor);
 
 export function DadosProvider({ children }) {
-  const [dados, setDados] = useState(carregar);
+  const [carregando, setCarregando] = useState(true);
+  const [erroApi, setErroApi] = useState('');
+  const [cursosPublicos, setCursosPublicos] = useState([]);
+  const [perguntasAtivas, setPerguntasAtivas] = useState([]);
+  // Dados completos do painel (só com login de administrador).
+  const [admin, setAdmin] = useState(null);
+  const [administrador, setAdministrador] = useState(() => lerAdministrador());
+  const tokenRef = useRef(lerToken());
+
+  const carregarPublico = useCallback(async () => {
+    const [resCursos, resPerguntas] = await Promise.all([
+      requisitar('/api/cursos'),
+      requisitar('/api/perguntas'),
+    ]);
+    setCursosPublicos(resCursos.cursos.map(normalizarCurso));
+    setPerguntasAtivas(resPerguntas.perguntas);
+  }, []);
+
+  const carregarAdmin = useCallback(async (token) => {
+    const opcoes = { token };
+    const [resCursos, resPerguntas, resDepoimentos, resTestes, resDashboard] =
+      await Promise.all([
+        requisitar('/api/admin/cursos', opcoes),
+        requisitar('/api/admin/perguntas', opcoes),
+        requisitar('/api/admin/depoimentos', opcoes),
+        requisitar('/api/admin/testes', opcoes),
+        requisitar('/api/admin/dashboard', opcoes),
+      ]);
+    setAdmin({
+      cursos: resCursos.cursos.map(normalizarCurso),
+      perguntas: resPerguntas.perguntas,
+      depoimentos: resDepoimentos.depoimentos,
+      testes: resTestes.testes,
+      dashboard: resDashboard.dashboard,
+    });
+  }, []);
+
+  const executarCarga = useCallback(async () => {
+    await carregarPublico();
+    if (tokenRef.current) {
+      try {
+        await carregarAdmin(tokenRef.current);
+      } catch (erro) {
+        if (erro.status === 401) {
+          // Token vencido/inválido: volta para o modo público.
+          tokenRef.current = null;
+          limparSessao();
+          setAdministrador(null);
+          setAdmin(null);
+        } else {
+          throw erro;
+        }
+      }
+    }
+  }, [carregarAdmin, carregarPublico]);
+
+  const recarregar = useCallback(async () => {
+    setCarregando(true);
+    setErroApi('');
+    try {
+      await executarCarga();
+    } catch (erro) {
+      setErroApi(erro.message);
+    } finally {
+      setCarregando(false);
+    }
+  }, [executarCarga]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(CHAVE, JSON.stringify(dados));
-    } catch {
-      // Sem persistência (ex.: modo privado); o estado em memória segue.
-    }
-  }, [dados]);
+    // Busca inicial na API (sistema externo); os setState acontecem
+    // só quando a resposta chega, nos callbacks abaixo.
+    // oxlint-disable-next-line react/set-state-in-effect
+    executarCarga()
+      .catch((erro) => setErroApi(erro.message))
+      .finally(() => setCarregando(false));
+  }, [executarCarga]);
 
   const valor = useMemo(() => {
-    const atualizar = (fn) => setDados((anterior) => fn(anterior));
-    return {
-      ...dados,
-      cursosPublicos: dados.cursos.filter((c) => c.status === 'publicado'),
-      perguntasAtivas: dados.perguntas
-        .filter((p) => p.status === 'ativa')
-        .sort((a, b) => a.ordem - b.ordem),
-      depoimentosPendentes: dados.depoimentos.filter((d) => d.status === 'pendente'),
+    const cursos = admin?.cursos ?? cursosPublicos;
+    const perguntas = admin?.perguntas ?? perguntasAtivas;
+    const depoimentos =
+      admin?.depoimentos ??
+      cursosPublicos.flatMap((curso) => curso.depoimentos);
+    const testes = admin?.testes ?? [];
+    const token = tokenRef.current;
 
-      salvarCurso(curso) {
-        atualizar((d) => ({
-          ...d,
-          cursos: d.cursos.some((c) => c.slug === curso.slug)
-            ? d.cursos.map((c) => (c.slug === curso.slug ? curso : c))
-            : [...d.cursos, curso],
-        }));
+    async function recarregarTudo() {
+      await carregarPublico();
+      if (tokenRef.current) await carregarAdmin(tokenRef.current);
+    }
+
+    return {
+      carregando,
+      erroApi,
+      recarregar,
+      administrador,
+      cursos,
+      cursosPublicos,
+      perguntas,
+      perguntasAtivas,
+      depoimentos,
+      depoimentosPendentes: depoimentos.filter((d) => d.status === 'pendente'),
+      testes,
+      dashboard: admin?.dashboard ?? null,
+
+      async login(email, senha) {
+        const resposta = await requisitar('/api/admin/login', {
+          metodo: 'POST',
+          corpo: { email, senha },
+        });
+        tokenRef.current = resposta.token;
+        guardarSessao(resposta.token, resposta.administrador);
+        setAdministrador(resposta.administrador);
+        await carregarAdmin(resposta.token);
+        return resposta.administrador;
       },
-      excluirCurso(slug) {
-        atualizar((d) => ({
-          ...d,
-          cursos: d.cursos.filter((c) => c.slug !== slug),
-          perguntas: d.perguntas.map((p) => ({
-            ...p,
-            opcoes: p.opcoes.map((o) => {
-              const pontos = { ...o.pontos };
-              delete pontos[slug];
-              return { ...o, pontos };
-            }),
+
+      sair() {
+        tokenRef.current = null;
+        limparSessao();
+        setAdministrador(null);
+        setAdmin(null);
+      },
+
+      async salvarCurso(curso) {
+        const corpo = {
+          slug: curso.slug,
+          nome: curso.nome,
+          nomeCompleto: curso.nomeCompleto,
+          grupo: curso.grupo,
+          modalidade: curso.modalidade,
+          eixo: curso.eixo || null,
+          periodo: curso.periodo,
+          vagas: vazioParaNulo(curso.vagas),
+          duracao: curso.duracao,
+          duracaoSemestres: vazioParaNulo(curso.duracaoSemestres),
+          requisito: curso.requisito,
+          local: curso.local || null,
+          foco: curso.foco,
+          descricao: curso.descricao,
+          concorrencia: curso.concorrencia || null,
+          candidatosVaga: vazioParaNulo(curso.candidatosVaga),
+          notaAlta: vazioParaNulo(curso.notaAlta),
+          notaMedia: vazioParaNulo(curso.notaMedia),
+          ofertaAlternada:
+            curso.ofertaAlternada ?? curso.grupo === 'Ofertas Alternadas',
+          status: curso.status,
+          ordemExibicao: curso.ordemExibicao ?? 999,
+          grade: (curso.grade ?? []).map((item, indice) => ({
+            modulo: item.modulo,
+            materia: item.materia,
+            cargaHoraria: item.cargaHoraria ?? item.carga ?? null,
+            ordem: indice + 1,
           })),
-        }));
+        };
+        if (curso.id) {
+          await requisitar(`/api/admin/cursos/${curso.id}`, {
+            metodo: 'PUT',
+            corpo,
+            token,
+          });
+        } else {
+          await requisitar('/api/admin/cursos', { metodo: 'POST', corpo, token });
+        }
+        await recarregarTudo();
       },
-      salvarPergunta(pergunta) {
-        atualizar((d) => {
-          const existe = d.perguntas.some((p) => p.id === pergunta.id);
-          const lista = existe
-            ? d.perguntas.map((p) => (p.id === pergunta.id ? pergunta : p))
-            : [...d.perguntas, pergunta];
-          return { ...d, perguntas: renumerar(lista) };
+
+      async excluirCurso(slug) {
+        const curso = cursos.find((c) => c.slug === slug);
+        if (!curso?.id) throw new Error('Curso não encontrado para excluir.');
+        await requisitar(`/api/admin/cursos/${curso.id}`, {
+          metodo: 'DELETE',
+          token,
         });
+        await recarregarTudo();
       },
-      excluirPergunta(id) {
-        atualizar((d) => ({
-          ...d,
-          perguntas: renumerar(d.perguntas.filter((p) => p.id !== id)),
-        }));
-      },
-      moverPergunta(id, direcao) {
-        atualizar((d) => {
-          const lista = [...d.perguntas].sort((a, b) => a.ordem - b.ordem);
-          const indice = lista.findIndex((p) => p.id === id);
-          const destino = indice + direcao;
-          if (indice < 0 || destino < 0 || destino >= lista.length) return d;
-          [lista[indice], lista[destino]] = [lista[destino], lista[indice]];
-          return { ...d, perguntas: renumerar(lista, false) };
+
+      async salvarPergunta(pergunta) {
+        const corpo = {
+          texto: pergunta.texto,
+          ordem: pergunta.ordem,
+          status: pergunta.status,
+          opcoes: pergunta.opcoes.map((opcao, indice) => ({
+            texto: opcao.texto,
+            ordem: indice + 1,
+            // Peso zero não pontua; a API só aceita peso positivo.
+            pontos: Object.fromEntries(
+              Object.entries(opcao.pontos ?? {}).filter(([, peso]) => Number(peso) > 0),
+            ),
+          })),
+        };
+        let salva;
+        if (typeof pergunta.id === 'number') {
+          salva = (
+            await requisitar(`/api/admin/perguntas/${pergunta.id}`, {
+              metodo: 'PUT',
+              corpo,
+              token,
+            })
+          ).pergunta;
+        } else {
+          salva = (
+            await requisitar('/api/admin/perguntas', { metodo: 'POST', corpo, token })
+          ).pergunta;
+        }
+        // Garante a posição pedida na ordem, renumerando as demais.
+        const outras = perguntas
+          .filter((p) => p.id !== salva.id)
+          .sort((a, b) => a.ordem - b.ordem);
+        const destino = Math.min(
+          Math.max((pergunta.ordem ?? outras.length + 1) - 1, 0),
+          outras.length,
+        );
+        outras.splice(destino, 0, salva);
+        await requisitar('/api/admin/perguntas-ordem', {
+          metodo: 'PUT',
+          corpo: { ids: outras.map((p) => p.id) },
+          token,
         });
+        await recarregarTudo();
       },
-      salvarDepoimento(depoimento) {
-        atualizar((d) => ({
-          ...d,
-          depoimentos: d.depoimentos.some((x) => x.id === depoimento.id)
-            ? d.depoimentos.map((x) => (x.id === depoimento.id ? depoimento : x))
-            : [depoimento, ...d.depoimentos],
-        }));
+
+      async excluirPergunta(id) {
+        await requisitar(`/api/admin/perguntas/${id}`, { metodo: 'DELETE', token });
+        await recarregarTudo();
       },
-      registrarTeste(teste) {
-        atualizar((d) => ({ ...d, testes: [teste, ...d.testes] }));
+
+      async moverPergunta(id, direcao) {
+        await requisitar(`/api/admin/perguntas/${id}/mover`, {
+          metodo: 'PATCH',
+          corpo: { direcao },
+          token,
+        });
+        await recarregarTudo();
+      },
+
+      async salvarDepoimento(depoimento) {
+        if (token && typeof depoimento.id === 'number') {
+          // Moderação/edição no painel.
+          await requisitar(`/api/admin/depoimentos/${depoimento.id}`, {
+            metodo: 'PUT',
+            corpo: {
+              autor: depoimento.autor,
+              texto: depoimento.texto,
+              cursoSlug: depoimento.cursoSlug,
+              status: depoimento.status,
+              motivoRecusa: depoimento.motivoRecusa || null,
+            },
+            token,
+          });
+          await recarregarTudo();
+        } else {
+          // Envio público: entra como pendente no banco.
+          await requisitar('/api/depoimentos', {
+            metodo: 'POST',
+            corpo: {
+              autor: depoimento.autor,
+              texto: depoimento.texto,
+              cursoSlug: depoimento.cursoSlug,
+            },
+          });
+        }
+      },
+
+      async registrarTeste(teste) {
+        await requisitar('/api/testes', {
+          metodo: 'POST',
+          corpo: {
+            cursoSlug: teste.cursoSlug,
+            compatibilidade: teste.compatibilidade,
+            respostas: teste.respostas,
+          },
+        });
+        if (tokenRef.current) await carregarAdmin(tokenRef.current);
       },
     };
-  }, [dados]);
+  }, [
+    admin,
+    administrador,
+    carregando,
+    carregarAdmin,
+    carregarPublico,
+    cursosPublicos,
+    erroApi,
+    perguntasAtivas,
+    recarregar,
+  ]);
 
   return <DadosContext.Provider value={valor}>{children}</DadosContext.Provider>;
-}
-
-function renumerar(perguntas, ordenar = true) {
-  const lista = ordenar
-    ? [...perguntas].sort((a, b) => a.ordem - b.ordem)
-    : [...perguntas];
-  return lista.map((p, indice) => ({ ...p, ordem: indice + 1 }));
 }

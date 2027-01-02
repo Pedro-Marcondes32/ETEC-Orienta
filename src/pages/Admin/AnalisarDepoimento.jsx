@@ -6,7 +6,7 @@ export function AnalisarDepoimento() {
   const { id } = useParams();
   const { cursos, depoimentos, salvarDepoimento } = useDados();
   const navigate = useNavigate();
-  const depoimento = depoimentos.find((d) => d.id === id);
+  const depoimento = depoimentos.find((d) => String(d.id) === id);
 
   const [autor, setAutor] = useState(depoimento?.autor ?? '');
   const [cursoSlug, setCursoSlug] = useState(depoimento?.cursoSlug ?? '');
@@ -20,19 +20,23 @@ export function AnalisarDepoimento() {
     ? depoimento.enviadoEm.slice(0, 10).split('-').reverse().join('/')
     : '—';
 
-  function salvar(status) {
-    salvarDepoimento({
-      ...depoimento,
-      autor: autor.trim() || depoimento.autor,
-      cursoSlug,
-      texto: texto.trim() || depoimento.texto,
-      motivoRecusa: status === 'recusado' ? motivoRecusa.trim() : depoimento.motivoRecusa,
-      status: status ?? depoimento.status,
-    });
-    if (status) {
-      navigate('/admin/depoimentos');
-    } else {
-      setFeedback('Edição salva.');
+  async function salvar(status) {
+    try {
+      await salvarDepoimento({
+        ...depoimento,
+        autor: autor.trim() || depoimento.autor,
+        cursoSlug,
+        texto: texto.trim() || depoimento.texto,
+        motivoRecusa: status === 'recusado' ? motivoRecusa.trim() : depoimento.motivoRecusa,
+        status: status ?? depoimento.status,
+      });
+      if (status) {
+        navigate('/admin/depoimentos');
+      } else {
+        setFeedback('Edição salva.');
+      }
+    } catch (erro) {
+      setFeedback(erro.message);
     }
   }
 

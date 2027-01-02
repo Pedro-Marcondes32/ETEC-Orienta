@@ -5,7 +5,6 @@ import { BotaoVermelho } from '../../componentes/Botoes/Vermelho/BotaoVermelho';
 import { BotaoBranco } from '../../componentes/Botoes/Branco/BotaoBranco';
 import { calcularResultado } from '../../dados/quiz';
 import { useDados } from '../../dados/contexto';
-import { novoId } from '../../dados/util';
 import '../paginas.css';
 import './Quiz.css';
 
@@ -15,6 +14,7 @@ export function Quiz() {
   const [atual, setAtual] = useState(0);
   const [respostas, setRespostas] = useState(Array(perguntas.length).fill(null));
   const [terminou, setTerminou] = useState(false);
+  const [erroRegistro, setErroRegistro] = useState('');
 
   const pergunta = perguntas[atual];
   if (perguntas.length === 0) {
@@ -40,7 +40,7 @@ export function Quiz() {
     });
   }
 
-  function avancar() {
+  async function avancar() {
     if (atual === perguntas.length - 1) {
       if (!registrado.current) {
         registrado.current = true;
@@ -49,16 +49,23 @@ export function Quiz() {
           cursosPublicos.filter((curso) => !curso.ofertaAlternada),
           perguntas,
         );
-        registrarTeste({
-          id: novoId('teste'),
-          data: new Date().toISOString(),
-          cursoSlug: resultadoFinal[0].curso.slug,
-          compatibilidade: resultadoFinal[0].compatibilidade,
-          respostas: perguntas.map((pergunta, indice) => ({
-            pergunta: pergunta.texto,
-            alternativa: pergunta.opcoes[respostas[indice]]?.texto ?? '',
-          })),
-        });
+        try {
+          await registrarTeste({
+            cursoSlug: resultadoFinal[0].curso.slug,
+            compatibilidade: resultadoFinal[0].compatibilidade,
+            respostas: perguntas.map((pergunta, indice) => ({
+              perguntaId: pergunta.id,
+              alternativaId: pergunta.opcoes[respostas[indice]]?.id ?? null,
+              ordem: indice + 1,
+              pergunta: pergunta.texto,
+              alternativa: pergunta.opcoes[respostas[indice]]?.texto ?? '',
+            })),
+          });
+        } catch {
+          setErroRegistro(
+            'Seu resultado está aqui, mas não consegui registrar o teste no servidor.',
+          );
+        }
       }
       setTerminou(true);
     } else {
@@ -86,6 +93,7 @@ export function Quiz() {
         <Navbar />
         <main className="pagina-conteudo">
           <section className="card quiz-resultado">
+            {erroRegistro && <p className="erro-form">{erroRegistro}</p>}
             <span className="badge badge-sucesso quiz-compatibilidade">
               {primeiro.compatibilidade}% de Compatibilidade
             </span>

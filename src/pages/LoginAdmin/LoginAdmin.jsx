@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
 import { Logo } from '../../componentes/Logo/logo';
 import { BotaoVermelho } from '../../componentes/Botoes/Vermelho/BotaoVermelho';
+import { useDados } from '../../dados/contexto';
 import '../paginas.css';
 import './Login.css';
 
@@ -12,21 +13,31 @@ export function Login() {
   const [senha, setSenha] = useState('');
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const [erro, setErro] = useState('');
+  const [entrando, setEntrando] = useState(false);
+  const { login } = useDados();
 
-  function entrar(evento) {
+  async function entrar(evento) {
     evento.preventDefault();
-    // Validação só de front-end, sem backend: qualquer e-mail válido com
-    // senha de pelo menos 4 caracteres entra no painel de demonstração.
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setErro('Informe um e-mail válido.');
       return;
     }
-    if (senha.length < 4) {
-      setErro('A senha precisa ter pelo menos 4 caracteres.');
+    if (!senha) {
+      setErro('Informe a senha.');
       return;
     }
     setErro('');
-    navegar('/admin');
+    setEntrando(true);
+    try {
+      // Login de verdade: a API confere e-mail e senha no banco e
+      // devolve um token, guardado no navegador para manter a sessão.
+      await login(email.trim(), senha);
+      navegar('/admin');
+    } catch (erroLogin) {
+      setErro(erroLogin.message);
+    } finally {
+      setEntrando(false);
+    }
   }
 
   return (
@@ -86,12 +97,14 @@ export function Login() {
           {erro && <p className="erro-form">{erro}</p>}
 
           <div className="login-botao">
-            <BotaoVermelho type="submit">Entrar no Painel</BotaoVermelho>
+            <BotaoVermelho type="submit" disabled={entrando}>
+              {entrando ? 'Entrando…' : 'Entrar no Painel'}
+            </BotaoVermelho>
           </div>
 
           <p className="aviso">
-            Acesso de demonstração (sem backend): use qualquer e-mail válido
-            e uma senha com 4 ou mais caracteres.
+            Use o e-mail e a senha do administrador criado com{' '}
+            <code>npm run criar-admin</code> na pasta backend.
           </p>
         </form>
       </div>
